@@ -20,7 +20,7 @@
       "title": "Nostalgia is a complex emotional state arising from autobiographical memory, combining pleasure in remembering with the pain of loss.",
       "source": "Wildschut et al. · Nostalgia: Content, Triggers, Functions (2006)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
-      "seconds": 11,
+      "seconds": 8.5,
       "narration": "Scientifically, nostalgia is a complex emotional state arising from autobiographical memory, combining the pleasure of remembering with the pain of loss."
     },
     {
@@ -29,7 +29,7 @@
       "title": "For a species whose survival depended on belonging, perhaps the ability to revisit moments of connection offered comfort when those connections were absent.",
       "source": "Evolutionary hypothesis · inspired by Wildschut et al. (2006)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
-      "seconds": 12,
+      "seconds": 9.5,
       "narration": "From an evolutionary perspective, for a species whose survival depended on belonging, perhaps memories of connection offered comfort when those connections were absent."
     },
     {
@@ -37,7 +37,7 @@
       "label": "In psychology",
       "title": "Even today, nostalgia can restore a sense of belonging, reinforce our identity and remind us that life has held meaning before.",
       "source": "Wildschut et al. (2006) · Routledge et al. (2011)",
-      "seconds": 13,
+      "seconds": 10.5,
       "narration": "And psychologically, nostalgia continues to serve a purpose. It can restore a sense of belonging, reinforce our identity, and remind us that life has held meaning before."
     },
     {
@@ -46,7 +46,7 @@
       "title": "In Marcel Proust's Swann's Way, a man dips a little cake into his tea. The familiar taste brings back his aunt, his childhood home, the streets and gardens of Combray.",
       "source": "Marcel Proust · Swann’s Way",
       "url": "https://people.duke.edu/~garci/cibertextos/frances/PROUST-MARCEL/RECHERCHE-TEMPS-PERDU/TRANSLATE-EN/1.COTE-CHEZ-SWANN.HTM",
-      "seconds": 16,
+      "seconds": 13,
       "narration": "Literature captures this beautifully. In Marcel Proust's Swann's Way, a man dips a little cake into his tea. The familiar taste brings back his aunt, his childhood home, the streets and gardens of Combray."
     },
     {
@@ -54,15 +54,15 @@
       "label": "In literature",
       "title": "An entire world, recovered from a single sip.",
       "source": "Marcel Proust · Swann’s Way",
-      "seconds": 4,
+      "seconds": 2.8,
       "narration": "An entire world, recovered from a single sip."
     },
     {
       "type": "reveal",
       "title": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
-      "seconds": 11,
+      "seconds": 8,
       "narration": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
-      "postHold": 3
+      "postHold": 0.8
     },
     {
       "type": "followup",
@@ -76,9 +76,9 @@
       "variant": "setup",
       "text": "Now, Shantanu…",
       "title": "have you ever been nostalgic about…",
-      "seconds": 2,
+      "seconds": 1,
       "narration": "have you ever been nostalgic about",
-      "postHold": 2
+      "postHold": 0.4
     },
     {
       "type": "followup",
@@ -86,7 +86,7 @@
       "title": "your future?",
       "seconds": 1,
       "narration": "your future?",
-      "postHold": 4
+      "postHold": 1.5
     },
     {
       "type": "blackout",
