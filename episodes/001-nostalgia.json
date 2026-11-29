@@ -2,10 +2,10 @@
   "title": "What is nostalgia?",
   "questionSeconds": 0,
   "approvedStatements": [
-    "A longing to revisit a chapter of life that has ended.",
-    "A selective reconstruction of the past, often preserving its warmth more than its discomfort.",
-    "A reminder of the people and experiences that gave us a sense of belonging.",
-    "A way of understanding who we are through who we have been.",
+    "Nostalgia is a complex emotional state arising from autobiographical memory, combining pleasure in remembering with the pain of loss.",
+    "For a species whose survival depended on belonging, perhaps the ability to revisit moments of connection offered comfort when those connections were absent.",
+    "Even today, nostalgia can restore a sense of belonging, reinforce our identity and remind us that life has held meaning before.",
+    "In Marcel Proust's Swann's Way, a man dips a little cake into his tea. The familiar taste brings back his aunt, his childhood home, the streets and gardens of Combray. An entire world, recovered from a single sip.",
     "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed."
   ],
   "scenes": [
@@ -16,46 +16,82 @@
     },
     {
       "type": "answer",
-      "label": "In literature",
-      "title": "A taste can bring back an entire childhood.",
-      "text": "“…from my cup of tea.”",
-      "source": "Marcel Proust · Swann’s Way",
-      "url": "https://people.duke.edu/~garci/cibertextos/frances/PROUST-MARCEL/RECHERCHE-TEMPS-PERDU/TRANSLATE-EN/1.COTE-CHEZ-SWANN.HTM",
-      "seconds": 7.5,
-      "narration": "In literature, Proust finds an entire childhood in the taste of a cake dipped in tea."
-    },
-    {
-      "type": "answer",
-      "label": "In psychology",
-      "title": "But memory often lets the pain fade faster than the pleasure.",
-      "source": "Fading affect bias · Walker & Skowronski, 2009",
-      "url": "https://www.niu.edu/jskowronski/publications/walkerskowronski2009.pdf",
-      "seconds": 7,
-      "narration": "But in psychology, memory often lets the pain fade faster than the pleasure."
-    },
-    {
-      "type": "answer",
-      "label": "In biology",
-      "title": "And that warmth is not just a metaphor: nostalgia can make a room feel warmer.",
-      "source": "Zhou et al. · Heartwarming Memories, 2012",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22390713/",
-      "seconds": 8,
-      "narration": "In biology, that warmth is not just a metaphor. Nostalgia can make a room feel warmer."
+      "label": "In science",
+      "title": "Nostalgia is a complex emotional state arising from autobiographical memory, combining pleasure in remembering with the pain of loss.",
+      "source": "Wildschut et al. · Nostalgia: Content, Triggers, Functions (2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
+      "seconds": 11,
+      "narration": "Scientifically, nostalgia is a complex emotional state arising from autobiographical memory, combining the pleasure of remembering with the pain of loss."
     },
     {
       "type": "answer",
       "label": "From an evolutionary perspective",
-      "title": "Perhaps remembering where we belonged helped us endure loneliness.",
-      "source": "Evolutionary hypothesis · inspired by Wildschut et al., 2006",
+      "title": "For a species whose survival depended on belonging, perhaps the ability to revisit moments of connection offered comfort when those connections were absent.",
+      "source": "Evolutionary hypothesis · inspired by Wildschut et al. (2006)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
-      "seconds": 8,
-      "narration": "From an evolutionary perspective, perhaps remembering where we belonged helped us endure loneliness."
+      "seconds": 12,
+      "narration": "From an evolutionary perspective, for a species whose survival depended on belonging, perhaps memories of connection offered comfort when those connections were absent."
+    },
+    {
+      "type": "answer",
+      "label": "In psychology",
+      "title": "Even today, nostalgia can restore a sense of belonging, reinforce our identity and remind us that life has held meaning before.",
+      "source": "Wildschut et al. (2006) · Routledge et al. (2011)",
+      "seconds": 13,
+      "narration": "And psychologically, nostalgia continues to serve a purpose. It can restore a sense of belonging, reinforce our identity, and remind us that life has held meaning before."
+    },
+    {
+      "type": "answer",
+      "label": "In literature",
+      "title": "In Marcel Proust's Swann's Way, a man dips a little cake into his tea. The familiar taste brings back his aunt, his childhood home, the streets and gardens of Combray.",
+      "source": "Marcel Proust · Swann’s Way",
+      "url": "https://people.duke.edu/~garci/cibertextos/frances/PROUST-MARCEL/RECHERCHE-TEMPS-PERDU/TRANSLATE-EN/1.COTE-CHEZ-SWANN.HTM",
+      "seconds": 16,
+      "narration": "Literature captures this beautifully. In Marcel Proust's Swann's Way, a man dips a little cake into his tea. The familiar taste brings back his aunt, his childhood home, the streets and gardens of Combray."
+    },
+    {
+      "type": "answer",
+      "label": "In literature",
+      "title": "An entire world, recovered from a single sip.",
+      "source": "Marcel Proust · Swann’s Way",
+      "seconds": 4,
+      "narration": "An entire world, recovered from a single sip."
     },
     {
       "type": "reveal",
       "title": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
       "seconds": 11,
-      "narration": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed."
+      "narration": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
+      "postHold": 3
+    },
+    {
+      "type": "followup",
+      "variant": "address",
+      "title": "Now, Shantanu…",
+      "seconds": 1,
+      "narration": "Now, Shantanu,"
+    },
+    {
+      "type": "followup",
+      "variant": "setup",
+      "text": "Now, Shantanu…",
+      "title": "have you ever been nostalgic about…",
+      "seconds": 2,
+      "narration": "have you ever been nostalgic about",
+      "postHold": 2
+    },
+    {
+      "type": "followup",
+      "variant": "punch",
+      "title": "your future?",
+      "seconds": 1,
+      "narration": "your future?",
+      "postHold": 4
+    },
+    {
+      "type": "blackout",
+      "title": "",
+      "seconds": 1
     }
   ]
 }
