@@ -1,0 +1,61 @@
+{
+  "title": "What is nostalgia?",
+  "questionSeconds": 0,
+  "approvedStatements": [
+    "A longing to revisit a chapter of life that has ended.",
+    "A selective reconstruction of the past, often preserving its warmth more than its discomfort.",
+    "A reminder of the people and experiences that gave us a sense of belonging.",
+    "A way of understanding who we are through who we have been.",
+    "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed."
+  ],
+  "scenes": [
+    {
+      "type": "thinking",
+      "title": "Thinking",
+      "seconds": 4
+    },
+    {
+      "type": "answer",
+      "label": "In literature",
+      "title": "A taste can bring back an entire childhood.",
+      "text": "“…from my cup of tea.”",
+      "source": "Marcel Proust · Swann’s Way",
+      "url": "https://people.duke.edu/~garci/cibertextos/frances/PROUST-MARCEL/RECHERCHE-TEMPS-PERDU/TRANSLATE-EN/1.COTE-CHEZ-SWANN.HTM",
+      "seconds": 7.5,
+      "narration": "In literature, Proust finds an entire childhood in the taste of a cake dipped in tea."
+    },
+    {
+      "type": "answer",
+      "label": "In psychology",
+      "title": "But memory often lets the pain fade faster than the pleasure.",
+      "source": "Fading affect bias · Walker & Skowronski, 2009",
+      "url": "https://www.niu.edu/jskowronski/publications/walkerskowronski2009.pdf",
+      "seconds": 7,
+      "narration": "But in psychology, memory often lets the pain fade faster than the pleasure."
+    },
+    {
+      "type": "answer",
+      "label": "In biology",
+      "title": "And that warmth is not just a metaphor: nostalgia can make a room feel warmer.",
+      "source": "Zhou et al. · Heartwarming Memories, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22390713/",
+      "seconds": 8,
+      "narration": "In biology, that warmth is not just a metaphor. Nostalgia can make a room feel warmer."
+    },
+    {
+      "type": "answer",
+      "label": "From an evolutionary perspective",
+      "title": "Perhaps remembering where we belonged helped us endure loneliness.",
+      "source": "Evolutionary hypothesis · inspired by Wildschut et al., 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17059314/",
+      "seconds": 8,
+      "narration": "From an evolutionary perspective, perhaps remembering where we belonged helped us endure loneliness."
+    },
+    {
+      "type": "reveal",
+      "title": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
+      "seconds": 11,
+      "narration": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed."
+    }
+  ]
+}
