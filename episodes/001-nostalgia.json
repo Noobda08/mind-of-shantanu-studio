@@ -60,9 +60,9 @@
     {
       "type": "reveal",
       "title": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
-      "seconds": 8,
+      "seconds": 5,
       "narration": "Perhaps nostalgia is not a longing for a better past, but a recognition of what mattered, long after the moment has passed.",
-      "postHold": 0.8
+      "postHold": 0.2
     },
     {
       "type": "followup",
@@ -78,7 +78,7 @@
       "title": "have you ever been nostalgic about…",
       "seconds": 1,
       "narration": "have you ever been nostalgic about",
-      "postHold": 0.4
+      "postHold": 0
     },
     {
       "type": "followup",
@@ -86,7 +86,7 @@
       "title": "your future?",
       "seconds": 1,
       "narration": "your future?",
-      "postHold": 1.5
+      "postHold": 0.6
     },
     {
       "type": "blackout",
