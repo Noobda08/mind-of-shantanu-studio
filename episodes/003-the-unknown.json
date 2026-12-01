@@ -59,7 +59,8 @@
       "narration": "psychological entropy.",
       "seconds": 2.2,
       "source": "Hirsh, Mar & Peterson · Psychological Entropy (2012)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/",
+      "postHold": 0.6
     },
     {
       "type": "followup",
