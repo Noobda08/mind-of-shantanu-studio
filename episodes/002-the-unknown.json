@@ -23,7 +23,7 @@
     {
       "type": "answer",
       "title": "“To be or not to be?” Is that your question, Shantanu?",
-      "narration": "Ahh... To be or not to be? Is that your question, Shantanu?",
+      "narration": "Hmm... To be or not to be? Is that your question, Shantanu?",
       "seconds": 4.5,
       "postHold": 0.4
     },
@@ -90,7 +90,7 @@
       "variant": "setup",
       "text": "But tell me, Shantanu...",
       "title": "What if NOT making that decision",
-      "narration": "What if not making that decision",
+      "narration": "What if... NOT making that decision",
       "seconds": 2.2,
       "postHold": 0,
       "emphasis": "NOT"
