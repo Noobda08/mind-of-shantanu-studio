@@ -1,0 +1,106 @@
+{
+  "title": "What if I make a decision and end up making my life worse?",
+  "questionSeconds": 0,
+  "approvedStatements": [
+    "Interesting. You're asking for a guarantee from a future that hasn't happened yet.",
+    "Hamlet had a similar problem.",
+    "“To be or not to be?”",
+    "Perhaps it's not the decision that scares you. It's not knowing what comes after it.",
+    "In psychology, this uncertainty is explored through a concept called psychological entropy.",
+    "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+    "But here's the interesting part, Shantanu.",
+    "You don't know what happens if you make that decision.",
+    "Do you know what happens if you don't?"
+  ],
+  "scenes": [
+    {
+      "type": "thinking",
+      "title": "Thinking",
+      "seconds": 4
+    },
+    {
+      "type": "answer",
+      "title": "Interesting. You're asking for a guarantee from a future that hasn't happened yet.",
+      "narration": "Interesting. You're asking for a guarantee from a future that hasn't happened yet.",
+      "seconds": 5.4
+    },
+    {
+      "type": "answer",
+      "title": "Hamlet had a similar problem.",
+      "narration": "Hamlet had a similar problem.",
+      "seconds": 2.3,
+      "source": "William Shakespeare · Hamlet, Act III, Scene I",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/"
+    },
+    {
+      "type": "answer",
+      "title": "“To be or not to be?”",
+      "narration": "To be... or not to be?",
+      "seconds": 3.1,
+      "source": "William Shakespeare · Hamlet, Act III, Scene I",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/"
+    },
+    {
+      "type": "answer",
+      "title": "Perhaps it's not the decision that scares you. It's not knowing what comes after it.",
+      "narration": "Perhaps it's not the decision that scares you. It's not knowing what comes after it.",
+      "seconds": 5.6
+    },
+    {
+      "type": "answer",
+      "title": "In psychology, this uncertainty is explored through a concept called",
+      "narration": "In psychology, this uncertainty is explored through a concept called",
+      "seconds": 4.3,
+      "source": "Hirsh, Mar & Peterson · Psychological Entropy (2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/"
+    },
+    {
+      "type": "followup",
+      "variant": "punch",
+      "title": "psychological entropy.",
+      "narration": "psychological entropy.",
+      "seconds": 2.2,
+      "source": "Hirsh, Mar & Peterson · Psychological Entropy (2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/"
+    },
+    {
+      "type": "answer",
+      "title": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+      "narration": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+      "seconds": 4,
+      "source": "Jordan Peterson · This Past Weekend #460 (2023), 1:32:44",
+      "url": "https://www.youtube.com/watch?v=AhZLh_sApPo&t=5564s",
+      "postHold": 0.35
+    },
+    {
+      "type": "followup",
+      "variant": "address",
+      "title": "But here's the interesting part, Shantanu.",
+      "narration": "But here's the interesting part, Shantanu.",
+      "seconds": 2.5
+    },
+    {
+      "type": "followup",
+      "variant": "setup",
+      "title": "You don't know what happens if you make that decision.",
+      "narration": "You don't know what happens if you make that decision.",
+      "seconds": 3.5,
+      "postHold": 0.2
+    },
+    {
+      "type": "followup",
+      "variant": "punch",
+      "title": "Do you know what happens if you don't?",
+      "narration": "Do you know what happens if you don't?",
+      "seconds": 3.1,
+      "postHold": 0.8
+    },
+    {
+      "type": "blackout",
+      "title": "",
+      "seconds": 1.8,
+      "fade": true
+    }
+  ],
+  "presentation": "balanced"
+}
