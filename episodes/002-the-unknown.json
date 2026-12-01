@@ -2,16 +2,13 @@
   "title": "What if I make a decision and end up making my life worse?",
   "questionSeconds": 0,
   "approvedStatements": [
-    "“To be or not to be.” Is that your question, Shantanu?",
+    "“To be or not to be?” Is that your question, Shantanu?",
     "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
     "He wonders why man would rather endure familiar suffering than risk the unknown.",
     "Psychologists describe this mental uncertainty as:",
     "PSYCHOLOGICAL ENTROPY",
     "Not knowing what lies ahead, or what to do next.",
     "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
-    "You love watching a game whose outcome you cannot predict.",
-    "But hate waiting for an interview result.",
-    "The uncertainty is similar. The stakes are different.",
     "But tell me, Shantanu...",
     "What if NOT making that decision makes your life worse?",
     "Perhaps the answer lies in your",
@@ -25,8 +22,8 @@
     },
     {
       "type": "answer",
-      "title": "“To be or not to be.” Is that your question, Shantanu?",
-      "narration": "Ah, to be or not to be. Is that your question, Shantanu?",
+      "title": "“To be or not to be?” Is that your question, Shantanu?",
+      "narration": "Ahh... To be or not to be? Is that your question, Shantanu?",
       "seconds": 4.5,
       "postHold": 0.4
     },
@@ -78,26 +75,6 @@
       "source": "Jordan Peterson · This Past Weekend #460 (2023), 1:32:44",
       "url": "https://www.youtube.com/watch?v=AhZLh_sApPo&t=5564s",
       "seconds": 4,
-      "postHold": 0.35
-    },
-    {
-      "type": "answer",
-      "title": "You love watching a game whose outcome you cannot predict.",
-      "narration": "You love watching a game whose outcome you cannot predict.",
-      "seconds": 2.8,
-      "postHold": 0
-    },
-    {
-      "type": "answer",
-      "title": "But hate waiting for an interview result.",
-      "narration": "But hate waiting for an interview result.",
-      "seconds": 3
-    },
-    {
-      "type": "answer",
-      "title": "The uncertainty is similar. The stakes are different.",
-      "narration": "The uncertainty is similar. The stakes are different.",
-      "seconds": 3,
       "postHold": 0.5
     },
     {
