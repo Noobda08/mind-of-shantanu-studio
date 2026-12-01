@@ -1,0 +1,127 @@
+{
+  "title": "What if I make a decision and end up making my life worse?",
+  "questionSeconds": 0,
+  "approvedStatements": [
+    "Ah, to be or not to be. Is that your question, Shantanu?",
+    "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
+    "He wonders why man would rather endure familiar suffering than risk the unknown.",
+    "Psychologists describe this mental uncertainty as:",
+    "PSYCHOLOGICAL ENTROPY",
+    "Not knowing what lies ahead, or what to do next.",
+    "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+    "And yet, you love watching a game whose outcome you cannot predict.",
+    "But hate waiting for an interview result.",
+    "The uncertainty is similar. The stakes are different.",
+    "But tell me, Shantanu...",
+    "What if not making that decision makes your life worse?",
+    "Perhaps the answer lies in your definition of worse."
+  ],
+  "scenes": [
+    {
+      "type": "thinking",
+      "title": "Thinking",
+      "seconds": 4
+    },
+    {
+      "type": "answer",
+      "title": "Ah, to be or not to be. Is that your question, Shantanu?",
+      "narration": "Ah, to be or not to be. Is that your question, Shantanu?",
+      "seconds": 4.5
+    },
+    {
+      "type": "answer",
+      "label": "In literature",
+      "title": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma. He wonders why man would rather endure familiar suffering than risk the unknown.",
+      "narration": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma. He wonders why man would rather endure familiar suffering than risk the unknown.",
+      "source": "William Shakespeare · Hamlet, Act III, Scene I",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/",
+      "seconds": 10
+    },
+    {
+      "type": "answer",
+      "title": "Psychologists describe this mental uncertainty as:",
+      "narration": "Psychologists describe this mental uncertainty as:",
+      "seconds": 2.5
+    },
+    {
+      "type": "followup",
+      "variant": "punch",
+      "title": "PSYCHOLOGICAL ENTROPY",
+      "narration": "Psychological entropy",
+      "seconds": 2.2,
+      "postHold": 0
+    },
+    {
+      "type": "answer",
+      "label": "In psychology",
+      "title": "Not knowing what lies ahead, or what to do next.",
+      "narration": "Not knowing what lies ahead, or what to do next.",
+      "source": "Hirsh, Mar & Peterson · Psychological Entropy (2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/",
+      "seconds": 4
+    },
+    {
+      "type": "answer",
+      "title": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+      "narration": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+      "source": "Jordan Peterson · This Past Weekend #460 (2023), 1:32:44",
+      "url": "https://www.youtube.com/watch?v=AhZLh_sApPo&t=5564s",
+      "seconds": 4
+    },
+    {
+      "type": "answer",
+      "title": "And yet, you love watching a game whose outcome you cannot predict.",
+      "narration": "And yet, you love watching a game whose outcome you cannot predict.",
+      "seconds": 4.5
+    },
+    {
+      "type": "answer",
+      "title": "But hate waiting for an interview result.",
+      "narration": "But hate waiting for an interview result.",
+      "seconds": 3
+    },
+    {
+      "type": "answer",
+      "title": "The uncertainty is similar. The stakes are different.",
+      "narration": "The uncertainty is similar. The stakes are different.",
+      "seconds": 3
+    },
+    {
+      "type": "followup",
+      "variant": "address",
+      "title": "But tell me, Shantanu...",
+      "narration": "But tell me, Shantanu...",
+      "seconds": 1.2,
+      "postHold": 0
+    },
+    {
+      "type": "followup",
+      "variant": "setup",
+      "text": "But tell me, Shantanu...",
+      "title": "What if not making that decision",
+      "narration": "What if not making that decision",
+      "seconds": 2.2,
+      "postHold": 0
+    },
+    {
+      "type": "followup",
+      "variant": "punch",
+      "title": "makes your life worse?",
+      "narration": "makes your life worse?",
+      "seconds": 2.2,
+      "postHold": 0.45
+    },
+    {
+      "type": "reveal",
+      "title": "Perhaps the answer lies in your definition of worse.",
+      "narration": "Perhaps the answer lies in your definition of worse.",
+      "seconds": 4.5,
+      "postHold": 0.3
+    },
+    {
+      "type": "blackout",
+      "title": "",
+      "seconds": 1
+    }
+  ]
+}
