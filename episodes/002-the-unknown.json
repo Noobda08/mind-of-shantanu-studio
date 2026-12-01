@@ -27,7 +27,8 @@
       "type": "answer",
       "title": "“To be or not to be.” Is that your question, Shantanu?",
       "narration": "Ah, to be or not to be. Is that your question, Shantanu?",
-      "seconds": 4.5
+      "seconds": 4.5,
+      "postHold": 0.4
     },
     {
       "type": "answer",
@@ -76,13 +77,15 @@
       "narration": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
       "source": "Jordan Peterson · This Past Weekend #460 (2023), 1:32:44",
       "url": "https://www.youtube.com/watch?v=AhZLh_sApPo&t=5564s",
-      "seconds": 4
+      "seconds": 4,
+      "postHold": 0.35
     },
     {
       "type": "answer",
       "title": "You love watching a game whose outcome you cannot predict.",
       "narration": "You love watching a game whose outcome you cannot predict.",
-      "seconds": 4.5
+      "seconds": 2.8,
+      "postHold": 0
     },
     {
       "type": "answer",
@@ -94,7 +97,8 @@
       "type": "answer",
       "title": "The uncertainty is similar. The stakes are different.",
       "narration": "The uncertainty is similar. The stakes are different.",
-      "seconds": 3
+      "seconds": 3,
+      "postHold": 0.5
     },
     {
       "type": "followup",
@@ -125,7 +129,7 @@
       "type": "reveal",
       "title": "Perhaps the answer lies in your",
       "narration": "Perhaps the answer lies in your",
-      "seconds": 2.8,
+      "seconds": 1,
       "postHold": 0,
       "unquoted": true
     },
