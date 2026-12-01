@@ -13,7 +13,7 @@
     "But hate waiting for an interview result.",
     "The uncertainty is similar. The stakes are different.",
     "But tell me, Shantanu...",
-    "What if not making that decision makes your life worse?",
+    "What if NOT making that decision makes your life worse?",
     "Perhaps the answer lies in your",
     "definition of worse!"
   ],
@@ -112,10 +112,11 @@
       "type": "followup",
       "variant": "setup",
       "text": "But tell me, Shantanu...",
-      "title": "What if not making that decision",
+      "title": "What if NOT making that decision",
       "narration": "What if not making that decision",
       "seconds": 2.2,
-      "postHold": 0
+      "postHold": 0,
+      "emphasis": "NOT"
     },
     {
       "type": "followup",
@@ -139,7 +140,7 @@
       "title": "definition of worse!",
       "narration": "definition of worse.",
       "seconds": 1.7,
-      "postHold": 0.3
+      "postHold": 0.8
     },
     {
       "type": "blackout",
