@@ -7,3 +7,7 @@ Initial hosted baseline for Human in the Loop. Imported the approved v0.9 fronte
 The bundled episode and narrator audition text are neutral demonstrations. Real episodes are imported locally using **Load episode**, and prerecorded narration can be imported via **Narrator**. No private Atlas content, unpublished episode scripts, credentials, or API keys belong in this public repository.
 
 GitHub Pages setup: Settings → Pages → Deploy from a branch → main → / (root). The main entry point is `index.html`.
+
+## 2026-12-01 · Episode 02 typography refinement
+
+Added opt-in `presentation: "balanced"` to align answer, reveal and follow-up headline sizes, with punch scenes only modestly larger and heavier. Added scene-level `unquoted: true` to suppress decorative reveal quotation marks. Episode 02 opts in; Episode 01 retains its original appearance. Narration, genuine attributed quotations, scene durations and orb animations are unchanged. Device playback remains to be checked.
