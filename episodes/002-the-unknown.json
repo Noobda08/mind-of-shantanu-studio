@@ -116,12 +116,14 @@
       "title": "Perhaps the answer lies in your definition of worse.",
       "narration": "Perhaps the answer lies in your definition of worse.",
       "seconds": 4.5,
-      "postHold": 0.3
+      "postHold": 0.3,
+      "unquoted": true
     },
     {
       "type": "blackout",
       "title": "",
       "seconds": 1
     }
-  ]
+  ],
+  "presentation": "balanced"
 }
