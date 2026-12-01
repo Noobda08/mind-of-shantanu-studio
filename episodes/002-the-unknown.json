@@ -9,7 +9,7 @@
     "PSYCHOLOGICAL ENTROPY",
     "Not knowing what lies ahead, or what to do next.",
     "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
-    "And yet, you love watching a game whose outcome you cannot predict.",
+    "You love watching a game whose outcome you cannot predict.",
     "But hate waiting for an interview result.",
     "The uncertainty is similar. The stakes are different.",
     "But tell me, Shantanu...",
@@ -70,8 +70,8 @@
     },
     {
       "type": "answer",
-      "title": "And yet, you love watching a game whose outcome you cannot predict.",
-      "narration": "And yet, you love watching a game whose outcome you cannot predict.",
+      "title": "You love watching a game whose outcome you cannot predict.",
+      "narration": "You love watching a game whose outcome you cannot predict.",
       "seconds": 4.5
     },
     {
