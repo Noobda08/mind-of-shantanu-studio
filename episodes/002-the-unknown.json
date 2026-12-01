@@ -113,7 +113,8 @@
     {
       "type": "blackout",
       "title": "",
-      "seconds": 1
+      "seconds": 1.8,
+      "fade": true
     }
   ],
   "presentation": "balanced"
