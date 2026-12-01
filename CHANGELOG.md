@@ -11,3 +11,7 @@ GitHub Pages setup: Settings → Pages → Deploy from a branch → main → / (
 ## 2026-12-01 · Episode 02 typography refinement
 
 Added opt-in `presentation: "balanced"` to align answer, reveal and follow-up headline sizes, with punch scenes only modestly larger and heavier. Added scene-level `unquoted: true` to suppress decorative reveal quotation marks. Episode 02 opts in; Episode 01 retains its original appearance. Narration, genuine attributed quotations, scene durations and orb animations are unchanged. Device playback remains to be checked.
+
+## 2026-12-01 · Selective closing emphasis
+
+Added optional `emphasis` for a literal word in follow-up scene titles, rendered with gold color and bold weight at the existing font size. Episode 02 highlights NOT and holds the last scene for 0.8 seconds after narration before blackout. Earlier episode styling and narration are unchanged.
