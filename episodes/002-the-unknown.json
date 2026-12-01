@@ -2,7 +2,7 @@
   "title": "What if I make a decision and end up making my life worse?",
   "questionSeconds": 0,
   "approvedStatements": [
-    "Ah, to be or not to be. Is that your question, Shantanu?",
+    "“To be or not to be.” Is that your question, Shantanu?",
     "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
     "He wonders why man would rather endure familiar suffering than risk the unknown.",
     "Psychologists describe this mental uncertainty as:",
@@ -14,7 +14,8 @@
     "The uncertainty is similar. The stakes are different.",
     "But tell me, Shantanu...",
     "What if not making that decision makes your life worse?",
-    "Perhaps the answer lies in your definition of worse."
+    "Perhaps the answer lies in your",
+    "definition of worse!"
   ],
   "scenes": [
     {
@@ -24,18 +25,27 @@
     },
     {
       "type": "answer",
-      "title": "Ah, to be or not to be. Is that your question, Shantanu?",
+      "title": "“To be or not to be.” Is that your question, Shantanu?",
       "narration": "Ah, to be or not to be. Is that your question, Shantanu?",
       "seconds": 4.5
     },
     {
       "type": "answer",
       "label": "In literature",
-      "title": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma. He wonders why man would rather endure familiar suffering than risk the unknown.",
-      "narration": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma. He wonders why man would rather endure familiar suffering than risk the unknown.",
+      "title": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
+      "narration": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
       "source": "William Shakespeare · Hamlet, Act III, Scene I",
       "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/",
-      "seconds": 10
+      "seconds": 5.2
+    },
+    {
+      "type": "answer",
+      "label": "In literature",
+      "title": "He wonders why man would rather endure familiar suffering than risk the unknown.",
+      "narration": "He wonders why man would rather endure familiar suffering than risk the unknown.",
+      "source": "William Shakespeare · Hamlet, Act III, Scene I",
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/",
+      "seconds": 4.8
     },
     {
       "type": "answer",
@@ -109,15 +119,23 @@
       "title": "makes your life worse?",
       "narration": "makes your life worse?",
       "seconds": 2.2,
-      "postHold": 0.45
+      "postHold": 0.85
     },
     {
       "type": "reveal",
-      "title": "Perhaps the answer lies in your definition of worse.",
-      "narration": "Perhaps the answer lies in your definition of worse.",
-      "seconds": 4.5,
-      "postHold": 0.3,
+      "title": "Perhaps the answer lies in your",
+      "narration": "Perhaps the answer lies in your",
+      "seconds": 2.8,
+      "postHold": 0,
       "unquoted": true
+    },
+    {
+      "type": "followup",
+      "variant": "punch",
+      "title": "definition of worse!",
+      "narration": "definition of worse.",
+      "seconds": 1.7,
+      "postHold": 0.3
     },
     {
       "type": "blackout",
