@@ -15,3 +15,7 @@ Added opt-in `presentation: "balanced"` to align answer, reveal and follow-up he
 ## 2026-12-01 · Selective closing emphasis
 
 Added optional `emphasis` for a literal word in follow-up scene titles, rendered with gold color and bold weight at the existing font size. Episode 02 highlights NOT and holds the last scene for 0.8 seconds after narration before blackout. Earlier episode styling and narration are unchanged.
+
+## 2026-12-01 · Gradual ending
+
+Optional `fade: true` on blackout scenes enables an 800 ms black overlay fade while preserving the preceding scene beneath it. Episode 02 uses a 1.8-second blackout scene (0.8-second fade and 1-second fully black hold); its preceding 0.8-second post-narration hold is unchanged. Existing episodes without this flag retain their original transitions.
