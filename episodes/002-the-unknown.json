@@ -11,8 +11,7 @@
     "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
     "But tell me, Shantanu...",
     "What if NOT making that decision makes your life worse?",
-    "Perhaps the answer lies in your",
-    "definition of worse!"
+    "Perhaps the answer lies in your definition of worse!"
   ],
   "scenes": [
     {
@@ -23,7 +22,7 @@
     {
       "type": "answer",
       "title": "“To be or not to be?” Is that your question, Shantanu?",
-      "narration": "To be... or not to be? Is that your question, Shantanu?",
+      "narration": "To be... or not to be? Is that... your question, Shantanu?",
       "seconds": 4.5,
       "postHold": 0.4
     },
@@ -105,19 +104,11 @@
     },
     {
       "type": "reveal",
-      "title": "Perhaps the answer lies in your",
-      "narration": "Perhaps the answer lies in your",
-      "seconds": 1,
-      "postHold": 0,
+      "title": "Perhaps the answer lies in your definition of worse!",
+      "narration": "Perhaps the answer lies in your definition of... worse.",
+      "seconds": 2.7,
+      "postHold": 0.8,
       "unquoted": true
-    },
-    {
-      "type": "followup",
-      "variant": "punch",
-      "title": "definition of worse!",
-      "narration": "definition of worse.",
-      "seconds": 1.7,
-      "postHold": 0.8
     },
     {
       "type": "blackout",
