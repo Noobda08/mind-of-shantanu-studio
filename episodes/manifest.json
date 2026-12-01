@@ -9,6 +9,11 @@
       "id": "002-the-unknown",
       "title": "The Unknown",
       "file": "002-the-unknown.json"
+    },
+    {
+      "id": "002-the-unknown-2",
+      "title": "The Unknown 2.0",
+      "file": "002-the-unknown-2.json"
     }
   ]
 }
