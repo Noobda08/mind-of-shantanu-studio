@@ -11,14 +11,9 @@
       "file": "002-the-unknown.json"
     },
     {
-      "id": "002-the-unknown-2",
-      "title": "The Unknown 2.0",
-      "file": "002-the-unknown-2.json"
-    },
-    {
-      "id": "003-the-unknown",
-      "title": "The Unknown 3.0",
-      "file": "003-the-unknown.json"
+      "id": "003-murphys-law",
+      "title": "Murphy's Law",
+      "file": "003-murphys-law.json"
     }
   ]
 }

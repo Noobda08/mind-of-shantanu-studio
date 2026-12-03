@@ -2,16 +2,13 @@
   "title": "What if I make a decision and end up making my life worse?",
   "questionSeconds": 0,
   "approvedStatements": [
-    "“To be or not to be?” Is that your question, Shantanu?",
-    "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
-    "He wonders why man would rather endure familiar suffering than risk the unknown.",
-    "Psychologists describe this mental uncertainty as:",
-    "PSYCHOLOGICAL ENTROPY",
-    "Not knowing what lies ahead, or what to do next.",
-    "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
+    "Interesting. You're asking for a guarantee from a future that hasn't happened yet.",
+    "Hamlet had a similar problem.",
+    "“To be or not to be?”",
+    "Perhaps it's not the decision that scares you. It's not knowing what comes after it.",
+    "In psychology, this uncertainty is explored through a concept called psychological entropy.",
     "But tell me, Shantanu...",
-    "What if NOT making that decision makes your life worse?",
-    "Perhaps the answer lies in your definition of worse!"
+    "Are you choosing what's better, or simply what's familiar?"
   ],
   "scenes": [
     {
@@ -21,94 +18,65 @@
     },
     {
       "type": "answer",
-      "title": "“To be or not to be?” Is that your question, Shantanu?",
-      "narration": "To be... or not to be? Is that... your question, Shantanu?",
-      "seconds": 4.5,
-      "postHold": 0.4
+      "title": "Interesting. You're asking for a guarantee from a future that hasn't happened yet.",
+      "narration": "Interesting. You're asking for a guarantee from a future that hasn't happened yet.",
+      "seconds": 5.4
     },
     {
       "type": "answer",
-      "label": "In literature",
-      "title": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
-      "narration": "Hamlet, the troubled prince from Shakespeare's tragedy, finds himself in the same dilemma.",
+      "title": "Hamlet had a similar problem.",
+      "narration": "Hamlet had a similar problem.",
+      "seconds": 2.3,
       "source": "William Shakespeare · Hamlet, Act III, Scene I",
-      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/",
-      "seconds": 5.2
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/"
     },
     {
       "type": "answer",
-      "label": "In literature",
-      "title": "He wonders why man would rather endure familiar suffering than risk the unknown.",
-      "narration": "He wonders why man would rather endure familiar suffering than risk the unknown.",
+      "title": "“To be or not to be?”",
+      "narration": "To be... or not to be?",
+      "seconds": 3.1,
       "source": "William Shakespeare · Hamlet, Act III, Scene I",
-      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/",
-      "seconds": 4.8
+      "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/"
     },
     {
       "type": "answer",
-      "title": "Psychologists describe this mental uncertainty as:",
-      "narration": "Psychologists describe this mental uncertainty as:",
-      "seconds": 2.5
+      "title": "Perhaps it's not the decision that scares you. It's not knowing what comes after it.",
+      "narration": "Perhaps it's not the decision that scares you. It's not knowing what comes after it.",
+      "seconds": 5.6
+    },
+    {
+      "type": "answer",
+      "title": "In psychology, this uncertainty is explored through a concept called",
+      "narration": "In psychology, this uncertainty is explored through a concept called",
+      "seconds": 4.3,
+      "source": "Hirsh, Mar & Peterson · Psychological Entropy (2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/"
     },
     {
       "type": "followup",
       "variant": "punch",
-      "title": "PSYCHOLOGICAL ENTROPY",
-      "narration": "Psychological entropy",
+      "title": "psychological entropy.",
+      "narration": "psychological entropy.",
       "seconds": 2.2,
-      "postHold": 0
-    },
-    {
-      "type": "answer",
-      "label": "In psychology",
-      "title": "Not knowing what lies ahead, or what to do next.",
-      "narration": "Not knowing what lies ahead, or what to do next.",
       "source": "Hirsh, Mar & Peterson · Psychological Entropy (2012)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/22250757/",
-      "seconds": 4
-    },
-    {
-      "type": "answer",
-      "title": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
-      "narration": "As Jordan Peterson puts it, “Anxiety computes aimlessness.”",
-      "source": "Jordan Peterson · This Past Weekend #460 (2023), 1:32:44",
-      "url": "https://www.youtube.com/watch?v=AhZLh_sApPo&t=5564s",
-      "seconds": 4,
-      "postHold": 0.5
+      "postHold": 0.6
     },
     {
       "type": "followup",
       "variant": "address",
       "title": "But tell me, Shantanu...",
       "narration": "But tell me, Shantanu...",
-      "seconds": 1.2,
+      "seconds": 1.6,
       "postHold": 0
     },
     {
       "type": "followup",
-      "variant": "setup",
-      "text": "But tell me, Shantanu...",
-      "title": "What if NOT making that decision",
-      "narration": "What if... NOT... making that decision",
-      "seconds": 2.2,
-      "postHold": 0,
-      "emphasis": "NOT"
-    },
-    {
-      "type": "followup",
       "variant": "punch",
-      "title": "makes your life worse?",
-      "narration": "makes your life worse?",
-      "seconds": 2.2,
-      "postHold": 0.85
-    },
-    {
-      "type": "reveal",
-      "title": "Perhaps the answer lies in your definition of worse!",
-      "narration": "Perhaps the answer lies in your definition of... worse.",
-      "seconds": 2.7,
-      "postHold": 0.8,
-      "unquoted": true
+      "title": "Are you choosing what's better, or simply what's familiar?",
+      "narration": "Are you choosing what's better... or simply what's familiar?",
+      "seconds": 4.3,
+      "postHold": 0.8
     },
     {
       "type": "blackout",
