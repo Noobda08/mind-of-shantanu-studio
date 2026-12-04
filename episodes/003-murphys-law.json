@@ -20,7 +20,7 @@
       "type": "answer",
       "turn": 1,
       "cue": "How the fuck is that even a law?",
-      "title": "Technically, it isn't.",
+      "title": "Technically, it isn't. How many things went wrong today?",
       "narration": "Technically, it isn't. But tell me, how many things went wrong today?",
       "seconds": 5.2
     },
@@ -28,7 +28,7 @@
       "type": "answer",
       "turn": 2,
       "cue": "Four or five, at least.",
-      "title": "Five things. Five different days.",
+      "title": "Would you find it strange if those five things happened over five different days?",
       "narration": "Would you find it strange if those five things happened over five different days?",
       "seconds": 5.8
     },
@@ -36,7 +36,7 @@
       "type": "answer",
       "turn": 3,
       "cue": "Probably not.",
-      "title": "Bad luck, spread out evenly?",
+      "title": "So you expect bad luck to spread out evenly?",
       "narration": "Interesting. So you expect bad luck to spread out evenly?",
       "seconds": 4.2
     },
@@ -44,14 +44,14 @@
       "type": "answer",
       "turn": 4,
       "cue": "Isn't that how probability works?",
-      "title": "Random events can happen in clusters.",
+      "title": "Random events can happen in clusters.\nIf bad luck arrived at regular intervals, that would be a pattern in itself.",
       "narration": "Not quite. Random events can happen in clusters. In fact, if bad luck arrived at regular intervals, that would be a pattern in itself.",
       "seconds": 9.8
     },
     {
       "type": "answer",
       "turn": 4,
-      "title": "Does the universe distribute bad luck fairly?",
+      "title": "Perhaps the strange thing isn't that everything went wrong today.\nIt's that you expected the universe to distribute your bad luck fairly.",
       "narration": "Perhaps the strange thing isn't that everything went wrong today. It's that you expected the universe to distribute your bad luck fairly.",
       "seconds": 9.2
     },
@@ -59,14 +59,14 @@
       "type": "answer",
       "turn": 5,
       "cue": "So Murphy's Law is bullshit?",
-      "title": "A principle of engineering.",
+      "title": "As a law of nature, yes. But as a principle of engineering, it's remarkably useful.",
       "narration": "As a law of nature, yes. But as a principle of engineering, it's remarkably useful.",
       "seconds": 6.1
     },
     {
       "type": "answer",
       "turn": 5,
-      "title": "Design assuming things might fail.",
+      "title": "Engineers don't just hope things won't go wrong.\nThey design things assuming they might.",
       "narration": "Engineers don't just hope things won't go wrong. They design things assuming they might.",
       "seconds": 5.7
     },
@@ -74,7 +74,7 @@
       "type": "answer",
       "turn": 6,
       "cue": "So it's not really about bad luck?",
-      "title": "Predicting the future.\nDesigning it.",
+      "title": "Murphy's Law is perhaps less useful for predicting the future than it is for designing it.",
       "narration": "Murphy's Law is perhaps less useful for predicting the future than it is for designing it.",
       "seconds": 6.2
     }
