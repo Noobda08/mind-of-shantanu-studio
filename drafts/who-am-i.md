@@ -8,7 +8,7 @@ Status: narration approved for production, 6 December 2026. Episode number not a
 
 **Mind:** When?
 
-Who you were ten years ago? Who you are today? Or who you might become ten years from now?
+Who were you ten years ago? Who are you today? Or who might you become ten years from now?
 
 Each of these questions could have a remarkably different answer. And yet, all of them would be about you.
 
@@ -21,6 +21,9 @@ Perhaps identity is not a constant, but a function of time.
 And perhaps the question "Who am I?" is incomplete without asking when.
 
 But then, Shantanu, what is it that makes all these different versions of you, you?
+
+## Pacing update (6 December 2026)
+Founder-approved direct-question grammar correction. Half-second vocal gaps after questions within a scene; retain existing reflective holds between scenes. Narration otherwise unchanged.
 
 ## Visual direction
 

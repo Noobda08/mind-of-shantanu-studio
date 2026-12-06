@@ -4,7 +4,7 @@
   "presentation": "balanced",
   "approvedStatements": [
     "When?",
-    "Who you were ten years ago? Who you are today? Or who you might become ten years from now?",
+    "Who were you ten years ago? Who are you today? Or who might you become ten years from now?",
     "Each of these questions could have a remarkably different answer. And yet, all of them would be about you.",
     "The ancient Greeks explored a similar dilemma through the Ship of Theseus.",
     "As its wooden planks decayed, they were replaced one by one, until none of the original planks remained.",
@@ -28,10 +28,16 @@
     },
     {
       "type": "answer",
-      "title": "Who you were ten years ago? Who you are today? Or who you might become ten years from now?",
-      "narration": "Who you were ten years ago? Who you are today? Or who you might become ten years from now?",
-      "seconds": 7.5,
-      "postHold": 0.7
+      "title": "Who were you ten years ago? Who are you today? Or who might you become ten years from now?",
+      "narration": "Who were you ten years ago? Who are you today? Or who might you become ten years from now?",
+      "seconds": 8.5,
+      "postHold": 0.7,
+      "narrationParts": [
+        "Who were you ten years ago?",
+        "Who are you today?",
+        "Or who might you become ten years from now?"
+      ],
+      "questionGap": 0.5
     },
     {
       "type": "answer",
@@ -81,8 +87,13 @@
       "type": "answer",
       "title": "And perhaps the question \"Who am I?\" is incomplete without asking when.",
       "narration": "And perhaps the question \"Who am I?\" is incomplete without asking when.",
-      "seconds": 5.4,
-      "postHold": 0.9
+      "seconds": 5.9,
+      "postHold": 0.9,
+      "narrationParts": [
+        "And perhaps the question \"Who am I?\"",
+        "is incomplete without asking when."
+      ],
+      "questionGap": 0.5
     },
     {
       "type": "followup",

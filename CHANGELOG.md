@@ -23,3 +23,7 @@ Optional `fade: true` on blackout scenes enables an 800 ms black overlay fade wh
 ## 2026-12-06 · Who Am I? and optional answer illustration
 
 Added episode 004 with the locked solo narration and one constellation ship illustration reused across the three paradox beats. An optional `illustrations` map and answer-scene `illustration` reference replace the orb with an embedded image in its existing vertical slot; existing episodes retain their original markup and timing. The new episode uses a one-second thinking scene, balanced presentation and gradual ending. Murphy's Law remains unchanged. Device playback and Pages deployment require verification.
+
+## 2026-12-06 · Direct-question grammar and vocal gaps
+
+Corrected the three time-related questions in Who Am I? as approved by the founder. Added opt-in narration parts with a 0.5-second gap for local speech synthesis. The screen remains unchanged during the gaps; existing post-scene holds and other episodes are untouched. Imported audio clips retain their own timing.
