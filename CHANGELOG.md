@@ -31,3 +31,8 @@ Corrected the three time-related questions in Who Am I? as approved by the found
 ## 2026-12-06 · Scene-level narrator speed
 
 Added an optional `rateMultiplier` to local speech synthesis. Who Am I? uses 0.72 on “When?” only; the selected narrator and pitch are preserved. Corrected the ship question transition as approved. Imported audio clips retain their own timing. Device playback remains to be checked.
+
+
+## 2026-12-06 · Optical Study 01
+
+Added a standalone 15-second, silent 9:16 Canvas cinematic visual-essay proof of concept at `visual-essays/optical-study-01.html`. Continuous particle flow, selective deflection, gradual lens deformation and accumulating light structures. Generic artwork only; no unpublished essay or narration. Play, replay, seek and cinema view. HITL entry point, episodes and renderer untouched. JavaScript syntax and mocked render smoke test passed; real browser/device appearance and MP4 export remain unverified.

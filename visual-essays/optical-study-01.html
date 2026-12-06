@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mind of Shantanu · Optical Study 01</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090c10;color:#d9d1bd;font:13px system-ui,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;padding:12px;gap:10px}main{position:relative;width:min(100%,calc((100dvh - 110px)*9/16),540px);aspect-ratio:9/16;background:#10181c;overflow:hidden;box-shadow:0 20px 90px #000a}canvas{display:block;width:100%;height:100%}.controls{display:flex;align-items:center;gap:9px;width:min(100%,540px);padding:0 5px}button{color:inherit;border:1px solid #9e92784d;background:#171e21;border-radius:6px;padding:8px 12px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #c8b88e;outline-offset:3px}input{min-width:20px;flex:1;accent-color:#c5aa76}#clock{font-variant-numeric:tabular-nums;white-space:nowrap;color:#b5ad9b;font-size:11px}.note{font-size:10px;color:#8e9290;letter-spacing:.13em;text-transform:uppercase;text-align:center}main:fullscreen{width:100%;height:100%;aspect-ratio:auto;background:#080a0e;display:grid;place-items:center}main:fullscreen canvas{width:min(100vw,56.25vh);height:auto;aspect-ratio:9/16}main.immersive{position:fixed;inset:0;width:100%;height:100dvh;aspect-ratio:auto;z-index:10;display:grid;place-items:center;background:#080a0e}main.immersive canvas{width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16}.exit{display:none;position:absolute;right:10px;top:10px;opacity:.65}main.immersive .exit{display:block}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main id="stage"><canvas id="film" width="1080" height="1920" aria-label="Animated optical study: luminous particles encounter an evolving glass lens"></canvas><button class="exit" id="exit" aria-label="Exit cinema">×</button></main>
+<div class="controls"><button id="play">Play</button><button id="replay">Replay</button><input id="seek" aria-label="Film position" type="range" min="0" max="15" value="0" step=".01"><span id="clock">0.0 / 15s</span><button id="cinema">Cinema</button></div><div class="note">Mind of Shantanu · Optical study 01 · silent visual prototype</div>
+<script>
+"use strict";
+const canvas=document.getElementById("film"),ctx=canvas.getContext("2d"),W=1080,H=1920,D=15,TAU=Math.PI*2;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const ease=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+const rand=rng(2881), dust=Array.from({length:220},()=>({x:rand()*W,y:rand()*H,r:.6+rand()*2.1,a:.08+rand()*.35,v:5+rand()*13}));
+const particles=Array.from({length:138},(_,i)=>({phase:rand()*7.2,dy:(rand()-.5)*720,drift:(rand()-.5)*36,pass:rand()>.32,bright:.25+rand()*.75,r:1.5+rand()*3.6,speed:.78+rand()*.35,tint:i%5===0}));
+const stars=Array.from({length:120},()=>({phase:rand()*TAU,r:Math.sqrt(rand()),a:rand()*TAU,w:.45+rand()*.65}));
+const grain=document.createElement("canvas");grain.width=240;grain.height=426;const gx=grain.getContext("2d"),im=gx.createImageData(grain.width,grain.height);
+for(let i=0;i<im.data.length;i+=4){const q=rand()*255;im.data[i]=im.data[i+1]=im.data[i+2]=q;im.data[i+3]=Math.floor(rand()*37)}gx.putImageData(im,0,0);
+function glow(x,y,r,color,alpha=1){if(r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,"rgba(0,0,0,0)");ctx.globalAlpha=clamp(alpha);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
+function path(points,color,width=1,alpha=1){ctx.globalAlpha=clamp(alpha);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.globalAlpha=1}
+function lensShape(x,y,h,bend,thick=1){const w=92*thick;ctx.beginPath();ctx.moveTo(x-5,y-h);ctx.bezierCurveTo(x+w+bend*.42,y-h*.54,x+w-bend*.5,y+h*.48,x+bend*.5,y+h);ctx.bezierCurveTo(x-w-bend*.35,y+h*.55,x-w+bend*.26,y-h*.5,x-5,y-h);ctx.closePath()}
+function render(t){
+ t=clamp(t,0,D);const form=ease(.7,3.4,t),change=ease(6.3,11.6,t),resolve=ease(11.1,14.2,t),fade=1-ease(14.55,15,t)*.35;
+ const cx=530-25*resolve,cy=910-30*resolve,h=398-38*change,bend=110*change;
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ let bg=ctx.createRadialGradient(cx,cy,35,cx,cy,1150);bg.addColorStop(0,"#253e3e");bg.addColorStop(.28,"#14252d");bg.addColorStop(.63,"#0b161e");bg.addColorStop(1,"#05080d");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ glow(135,cy-95,650,"rgba(168,114,48,.18)",.7);glow(905,cy+100,480,"rgba(68,151,166,.13)",.7+change*.3);
+ ctx.save();ctx.globalCompositeOperation="screen";
+ for(const d of dust){const x=(d.x+t*d.v*.34)%W,y=d.y+Math.sin(t*.12+d.x)*8;ctx.fillStyle="rgba(205,216,206,"+(d.a*(.6+.4*Math.sin(t*.4+d.y)**2))+")";ctx.beginPath();ctx.arc(x,y,d.r,0,TAU);ctx.fill()}
+ // Flow lines, all animated on a shared continuous optical plane.
+ for(let j=0;j<24;j++){const dy=(j-11.5)*33.8,y=cy+dy;const intensity=.035+form*.055;const target=cy+dy*(.37+change*.39)+bend*.30;
+ const g=ctx.createLinearGradient(-80,y,1100,target);g.addColorStop(0,"rgba(224,159,75,0)");g.addColorStop(.34,"rgba(229,183,112,.62)");g.addColorStop(.49,"rgba(243,221,161,.8)");g.addColorStop(.72,"rgba(133,207,215,.5)");g.addColorStop(1,"rgba(133,207,215,0)");
+ ctx.strokeStyle=g;ctx.lineWidth=j%4===0?3:1.2;ctx.globalAlpha=intensity*(.7+.3*Math.sin(t+j)**2);ctx.beginPath();ctx.moveTo(-80,y-38);ctx.bezierCurveTo(200,y+25,cx-70,y,cx,y);ctx.bezierCurveTo(cx+140,target,865,target+dy*.07,1130,target+dy*.15);ctx.stroke();
+ }ctx.globalAlpha=1;
+ // Individual encounters: some transmitted, some deflected; their paths change as the lens evolves.
+ for(const p of particles){const f=((t*p.speed+p.phase)%7.2)/7.2;let x=-110+f*1300,y=cy+p.dy+Math.sin(t*.85+p.phase)*p.drift;const hit=clamp((x-cx+14)/330),refuse=!p.pass&&p.dy<190;
+ if(refuse&&x>cx){const u=clamp((x-cx)/430);x=cx-355*u;y+=Math.sign(p.dy||1)*u*270; }
+ else if(x>cx){y=lerp(y,cy+p.dy*(.35+change*.37)+bend*.32,hit)}
+ const a=p.bright*(.32+.68*ease(0,.07,f))*(1-ease(.89,1,f))*(1-resolve*.25);const color=p.tint?"#91dce2":"#f6d295";
+ const tx=refuse&&f>.5?x+28:x-28;
+ path([[tx,y+2],[x,y]],color,p.r*.55,a*.45);glow(x,y,p.r*5,p.tint?"rgba(119,209,231,.44)":"rgba(255,193,102,.44)",a);ctx.fillStyle=color;ctx.globalAlpha=a;ctx.beginPath();ctx.arc(x,y,p.r,0,TAU);ctx.fill();ctx.globalAlpha=1;
+ }
+ ctx.restore();
+ // Glass body, deliberately not a flat diagram: edge highlights, a dark glass interior and caustic bloom.
+ ctx.save();ctx.globalAlpha=form;const g=ctx.createLinearGradient(cx-135,cy,cx+135,cy);g.addColorStop(0,"rgba(158,208,217,.38)");g.addColorStop(.16,"rgba(113,177,193,.10)");g.addColorStop(.41,"rgba(8,18,28,.44)");g.addColorStop(.68,"rgba(68,117,130,.13)");g.addColorStop(.9,"rgba(185,229,227,.34)");g.addColorStop(1,"rgba(242,218,160,.45)");
+ lensShape(cx,cy,h,bend);ctx.fillStyle=g;ctx.fill();
+ ctx.save();ctx.clip();ctx.globalCompositeOperation="screen";for(let k=0;k<8;k++){const u=k/7;path([[cx-97+u*160,cy-h],[cx-45+u*100,cy],[cx-72+u*170+bend*.5,cy+h]],"#b3e6ec",1+u,form*.055)}glow(cx+20,cy-95,265,"rgba(165,227,235,.24)",.8);ctx.restore();
+ ctx.shadowColor="#93d3da";ctx.shadowBlur=21;ctx.strokeStyle="rgba(170,218,223,.48)";ctx.lineWidth=3;lensShape(cx,cy,h,bend);ctx.stroke();ctx.shadowBlur=0;
+ lensShape(cx+7,cy,h-13,bend,.83);ctx.strokeStyle="rgba(223,238,222,.17)";ctx.lineWidth=1.5;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(cx-5,cy-h);ctx.bezierCurveTo(cx-92-bend*.26,cy-h*.50,cx-92+bend*.35,cy+h*.55,cx+bend*.5,cy+h);ctx.strokeStyle="rgba(244,219,164,.72)";ctx.lineWidth=2;ctx.stroke();
+ ctx.restore();
+ // A few persistent structures on the receiving side: a slowly accumulating, moving constellation.
+ ctx.save();ctx.globalCompositeOperation="screen";const rx=817-26*resolve,ry=cy+38,rr=125+45*resolve;const pts=[];
+ for(let j=0;j<stars.length;j++){const s=stars[j],a=s.a+t*.12*s.w,appear=ease(2.2+j*.048,5.1+j*.048,t);const r=rr*s.r;const x=rx+Math.cos(a)*r*(.77+.23*resolve),y=ry+Math.sin(a)*r*1.55;pts.push([x,y,appear]);if(appear>0){glow(x,y,14,"rgba(122,214,224,.26)",appear*.7);ctx.fillStyle=j%4?"#b7e1de":"#f2cf8d";ctx.globalAlpha=appear*(.35+.5*resolve);ctx.beginPath();ctx.arc(x,y,1.7+s.w,0,TAU);ctx.fill()}}
+ ctx.globalAlpha=1;for(let i=0;i<pts.length;i+=2){const p=pts[i];if(!p[2])continue;let nearest=-1,dist=90;for(let j=i+1;j<pts.length;j++){const q=pts[j],dd=Math.hypot(p[0]-q[0],p[1]-q[1]);if(q[2]&&dd<dist){dist=dd;nearest=j}}if(nearest>=0){const q=pts[nearest];path([p,q],"#9bd3d5",.8,p[2]*q[2]*(.08+resolve*.22))}}
+ ctx.restore();
+ // Thin film grain and a soft vignette make the same continuous scene feel photographic.
+ ctx.globalAlpha=.16;ctx.drawImage(grain,0,0,W,H);ctx.globalAlpha=1;const vig=ctx.createRadialGradient(W*.5,H*.48,360,W*.5,H*.48,1110);vig.addColorStop(0,"rgba(0,0,0,0)");vig.addColorStop(.72,"rgba(0,0,0,.18)");vig.addColorStop(1,"rgba(0,0,0,.8)");ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="rgba(1,3,6,"+(1-fade)+")";ctx.fillRect(0,0,W,H);
+}
+const play=document.getElementById("play"),seek=document.getElementById("seek"),clock=document.getElementById("clock"),stage=document.getElementById("stage");let time=0,running=false,start=0,frame=0;
+function show(t){time=clamp(t,0,D);render(time);seek.value=time;clock.textContent=time.toFixed(1)+" / 15s"}
+function tick(now){if(!running)return;show((now-start)/1000);if(time>=D){running=false;play.textContent="Play";return}frame=requestAnimationFrame(tick)}
+function pause(){running=false;cancelAnimationFrame(frame);play.textContent="Play"}
+function go(){if(running)return;if(time>=D)show(0);running=true;play.textContent="Pause";start=performance.now()-time*1000;frame=requestAnimationFrame(tick)}
+play.onclick=()=>running?pause():go();document.getElementById("replay").onclick=()=>{pause();show(0);go()};seek.oninput=()=>{pause();show(Number(seek.value))};
+document.getElementById("cinema").onclick=async()=>{try{if(stage.requestFullscreen){await stage.requestFullscreen();return}}catch(e){}stage.classList.add("immersive")};
+document.getElementById("exit").onclick=()=>stage.classList.remove("immersive");canvas.onclick=()=>running?pause():go();
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&e.target===document.body){e.preventDefault();running?pause():go()}if(e.key==="Escape")stage.classList.remove("immersive")});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});show(0);
+</script></body></html>
