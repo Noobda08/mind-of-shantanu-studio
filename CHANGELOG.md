@@ -36,3 +36,8 @@ Added an optional `rateMultiplier` to local speech synthesis. Who Am I? uses 0.7
 ## 2026-12-06 · Optical Study 01
 
 Added a standalone 15-second, silent 9:16 Canvas cinematic visual-essay proof of concept at `visual-essays/optical-study-01.html`. Continuous particle flow, selective deflection, gradual lens deformation and accumulating light structures. Generic artwork only; no unpublished essay or narration. Play, replay, seek and cinema view. HITL entry point, episodes and renderer untouched. JavaScript syntax and mocked render smoke test passed; real browser/device appearance and MP4 export remain unverified.
+
+
+## 2026-12-06 · Visual Essay Studio first cut
+
+New standalone `visual-essays/identity-film.html` renderer, with twelve continuous visual beats, optical glass/particles, original geometric pictograms, evolving compositions, local English speech synthesis, exact text overlay, cinema view and beat preview. Generic demonstration copy is stored in the public renderer; custom draft text is supplied through the local URL fragment and never fetched by the renderer. HITL and Optical Study 01 remain unchanged. Syntax and mocked render checks passed at all beat boundaries; real mobile playback, speech quality and video export remain unverified.
