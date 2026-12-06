@@ -5,7 +5,7 @@
 </style></head><body><main id="stage"><canvas id="film" width="1080" height="1920" aria-label="Cinematic visual essay"></canvas><button id="exit" aria-label="Exit cinema">×</button></main>
 <div class="controls"><button id="play">Play</button><button id="restart">Restart</button><input id="seek" type="range" min="0" max="11" value="0" step="1" aria-label="Story beat"><span id="counter">1 / 12</span><button id="cinema">Cinema</button></div>
 <div class="controls"><label><input id="words" type="checkbox" checked> Text</label><label><input id="speak" type="checkbox" checked> Voice</label><select id="voice" aria-label="Narrator"></select><label>Speed <select id="rate"><option value=".8">Slow</option><option selected value=".9">Reflective</option><option value="1">Normal</option></select></label></div>
-<div id="status" role="status"></div><div class="small">Visual Essay Studio · 9:16 · second cut · tap film to pause</div>
+<div id="status" role="status"></div><div class="small">Visual Essay Studio · 9:16 · third cut · tap film to pause</div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), C=$("film"),ctx=C.getContext("2d"), W=1080,H=1920,TAU=Math.PI*2;
@@ -59,19 +59,130 @@ function orbit(x,y,rx,ry,a,b,col,w){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,a,b)
 function diamond(x,y,r,rot,col){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r*.68,0);ctx.lineTo(0,r);ctx.lineTo(-r*.68,0);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.restore()}
 function cluster(x,y,r,t,amount,a=1,spin=.19){alpha(a,()=>{const pts=[];for(let k=0;k<seeds.length;k++){const d=seeds[k],vis=ease(k/110-.09,k/110+.08,amount),angle=d.a+t*spin*(.6+d.r*.4),rad=r*d.r*(.92+.08*Math.sin(t*.42+d.phase)),px=x+Math.cos(angle)*rad,py=y+Math.sin(angle)*rad*1.1;if(vis<.01)continue;pts.push([px,py,vis]);alpha(vis,()=>{circle(px,py,d.s*1.28,d.kind?teal:gold);if(k%13===0)glow(px,py,23,d.kind?"#9edce044":"#efc27e44")})}for(let k=0;k<pts.length-3;k+=3){const p=pts[k],q=pts[k+3];if(Math.hypot(q[0]-p[0],q[1]-p[1])<r*.72)alpha(.26*Math.min(p[2],q[2]),()=>stroke([p,q].map(v=>v.slice(0,2)),teal,1.4))}})}
 function textWrap(str,size,max){ctx.font=size+"px Georgia, 'Times New Roman', serif";const rows=[];let line="";for(const word of str.split(/\s+/)){const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>max){rows.push(line);line=word}else line=next}if(line)rows.push(line);return rows}
+
+const textureRand=rng(394856);
+const fibers=Array.from({length:420},()=>({a:textureRand()*TAU,r:Math.sqrt(textureRand()),z:textureRand(),len:18+textureRand()*54,lean:(textureRand()-.5)*38,tint:textureRand(),phase:textureRand()*TAU}));
+const grains=Array.from({length:1250},()=>({x:textureRand()*1080,y:textureRand()*1920,r:.8+textureRand()*1.9,a:.035+textureRand()*.075}));
+const depthKeys=[
+ // depth, dolly velocity weight, foreground, text-only, texture, axial view
+ [.12,.1,.08,.72,.45,0],
+ [.37,.28,.24,0,.60,0],
+ [.12,.12,.06,.84,.43,0],
+ [.91,.95,.68,0,1,.82],
+ [1,.85,.72,0,1,.70],
+ [.83,.46,.45,0,.95,.48],
+ [.56,.26,.23,0,.83,.15],
+ [.61,.43,.35,0,.83,.20],
+ [.44,.28,.24,0,.70,.12],
+ [.95,.77,.65,0,1,.58],
+ [1,.92,.82,0,1,1],
+ [.25,.16,.09,.92,.52,.08]
+];
+function depthState(i,p){
+ const a=depthKeys[Math.max(0,i-1)],b=depthKeys[i],u=ease(0,.38,p);
+ return a.map((v,k)=>mix(v,b[k],u))
+}
+// World-space strands. Perspective increases naturally as a strand approaches
+// the viewpoint. A quiet center lets the main optical form retain its clarity.
+function fiberField(t,s,d,front){
+ const [depth,travel,foreground,quiet,texture,axial]=d;
+ const ox=mix(s.x,540,.32),oy=mix(s.y,930,axial*.65),rate=.052+travel*.072;
+ const opacity=depth*(1-quiet*.83)*(front?foreground*.63:.68);
+ if(opacity<.02)return;
+ ctx.save();ctx.globalCompositeOperation="screen";
+ for(let j=0;j<fibers.length;j++){
+  const f=fibers[j],z=(f.z-t*rate%1+1)%1,near=1-z;
+  if(front ? z>.30 : z<=.30)continue;
+  const perspective=.30/(z+.16),angle=f.a+Math.sin(t*.11+f.phase)*.05+s.a*.24;
+  const radius=(165+f.r*470)*perspective;
+  const x=ox+Math.cos(angle)*radius,y=oy+Math.sin(angle)*radius*1.26;
+  if(x< -130||x>W+130||y< -130||y>H+130)continue;
+  const a=opacity*ease(0,.09,z)*(1-ease(.85,1,z))*(.22+.53*f.tint);
+  if(a<.012)continue;
+  const sway=Math.sin(t*.85+f.phase)*f.lean*perspective;
+  const dx=Math.cos(angle)*(f.len*perspective*.78),dy=Math.sin(angle)*(f.len*perspective*.78);
+  const col=f.tint>.82?"#d9b879":f.tint>.38?"#72bab0":"#3b8790";
+  ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=clamp(perspective*(.75+f.tint),.6,3.2);ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+dx*.52+sway,y+dy*.48-sway*.4,x+dx,y+dy);ctx.stroke();
+  if(j%19===0&&f.tint>.45){ctx.globalAlpha=a*.85;circle(x+dx,y+dy,clamp(perspective*2,.8,4),f.tint>.82?gold:teal)}
+ }
+ ctx.restore();
+}
+function membraneView(t,s,d){
+ const [depth,travel,foreground,quiet,texture,axial]=d;
+ const amount=axial*depth*(1-quiet*.8);
+ if(amount<.012)return;
+ alpha(amount*.76,()=>{
+  const cx=mix(s.x,540,.55),cy=mix(s.y,940,.50);
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(s.a*.23);
+  for(let k=0;k<8;k++){
+   const f=(k/8+t*(.055+travel*.048))%1,r=70+650*f*f;
+   const a=ease(0,.10,f)*(1-ease(.82,1,f))*.46;
+   if(a<.01)continue;
+   alpha(a,()=>{
+    ctx.beginPath();
+    for(let n=0;n<=72;n++){const th=n*TAU/72;const ripple=1+.045*Math.sin(th*5+t*.7+k)+.026*Math.sin(th*11-t*.42);const x=Math.cos(th)*r*ripple,y=Math.sin(th)*r*ripple*1.20;n?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.closePath();ctx.strokeStyle=k%3===0?"#d9bd8c":"#9ed9cf";ctx.lineWidth=1.3+f*2.6;ctx.stroke()
+   })
+  }
+  ctx.restore()
+ })
+}
+function materialGrain(d){
+ // Fine, stationary photographic grain, with two tonal weights.
+ const a=d[4];
+ ctx.save();ctx.fillStyle="#b9d5c7";
+ for(let j=0;j<grains.length;j+=2){const g=grains[j];ctx.globalAlpha=g.a*a;ctx.fillRect(g.x,g.y,g.r,g.r)}
+ ctx.fillStyle="#02080c";for(let j=1;j<grains.length;j+=2){const g=grains[j];ctx.globalAlpha=g.a*a*1.5;ctx.fillRect(g.x,g.y,g.r,g.r)}
+ ctx.restore()
+}
+// Short passages are derived from the loaded script rather than separately authored.
+// The words and punctuation are untouched; boundary events synchronize them where supported.
+function segment(str){
+ const words=[...str.matchAll(/\S+/g)].map(m=>({word:m[0],start:m.index}));
+ const result=[];let chunk=[];
+ for(let j=0;j<words.length;j++){
+  chunk.push(words[j]);const remaining=words.length-j-1;
+  if((chunk.length>=4&&/[,:;.!?]$/.test(words[j].word)&&remaining>=3)||(chunk.length>=8&&remaining>=3)||remaining===0){result.push({text:chunk.map(w=>w.word).join(" "),start:chunk[0].start,count:chunk.length});chunk=[]}
+ }
+ return result
+}
+const passages=lines.map((line,j)=>j===0?[{text:line,start:0,count:line.split(/\s+/).length}]:segment(line));
+let spokenChar=-1;
+function passageFor(i,p){
+ const parts=passages[i],estimated=Math.min(lines[i].length-1,Math.floor(p*lines[i].length));
+ const offset=p>=1?lines[i].length-1:spokenChar>=0&&i===activeSpeechBeat?spokenChar:estimated;
+ let j=0;while(j+1<parts.length&&parts[j+1].start<=offset)j++;
+ return {text:parts[j].text,j}
+}
+let activeSpeechBeat=-1;
+const emphasis=new Set(["yourself","always","world","love","fear","trust","lenses","lens","forgotten","unfamiliar","different","become","shaped","within"]);
+function poeticLine(str,x,y,fs,align){
+ const words=str.split(/\s+/);const parts=words.map((w,j)=>{
+ const emph=emphasis.has(w.toLowerCase().replace(/[^a-z]/g,""));
+ ctx.font=(emph?"italic ":"")+fs+"px Georgia, 'Times New Roman', serif";
+ return {w,emph,width:ctx.measureText(w+(j<words.length-1?" ":"")).width}
+ });
+ const width=parts.reduce((v,k)=>v+k.width,0);
+ let pos=align==="left"?x:x-width/2;
+ ctx.textAlign="left";
+ for(const a of parts){ctx.font=(a.emph?"italic ":"")+fs+"px Georgia, 'Times New Roman', serif";ctx.fillStyle=a.emph?"#eac58c":ivory;ctx.fillText(a.w,pos,y);pos+=a.width}
+}
+
 function caption(str,i,opacity,dy=0){if(!$("words").checked||opacity<=.001)return;const l=layouts[i];let fs=l.fs,rows=textWrap(str,fs,l.w);while((rows.length>5||rows.length*fs*1.22>390)&&fs>44){fs-=2;rows=textWrap(str,fs,l.w)}const lh=fs*1.22,y=l.y+dy,h=rows.length*lh;
  // A local soft shadow only where words need contrast; never a persistent bottom panel.
- alpha(opacity,()=>{ctx.save();ctx.translate(l.x,y);ctx.scale(1,Math.max(.45,(h+130)/(l.w+160)));glow(0,0,l.w*.70+65,"rgba(5,12,19,.95)",.96);ctx.restore();ctx.textAlign=l.align||"center";ctx.textBaseline="middle";ctx.font=fs+"px Georgia, 'Times New Roman', serif";ctx.fillStyle=ivory;ctx.shadowColor="#03070bee";ctx.shadowBlur=13;const tx=l.align==="left"?l.x-l.w/2:l.x;rows.forEach((line,j)=>ctx.fillText(line,tx,y+(j-(rows.length-1)/2)*lh));ctx.shadowBlur=0})
+ alpha(opacity,()=>{ctx.save();ctx.translate(l.x,y);ctx.scale(1,Math.max(.45,(h+130)/(l.w+160)));glow(0,0,l.w*.70+65,"rgba(5,12,19,.95)",.96);ctx.restore();ctx.textAlign=l.align||"center";ctx.textBaseline="middle";ctx.font=fs+"px Georgia, 'Times New Roman', serif";ctx.fillStyle=ivory;ctx.shadowColor="#03070bee";ctx.shadowBlur=13;const tx=l.align==="left"?l.x-l.w/2:l.x;rows.forEach((line,j)=>poeticLine(line,tx,y+(j-(rows.length-1)/2)*lh,fs,l.align));ctx.shadowBlur=0})
 }
 function render(i,p,t,finished=false){
- const s=state(i,p),m=t*1.55,ctxx=s.x,ctxy=s.y;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
- const bg=ctx.createRadialGradient(ctxx,ctxy,35,540,920,1370);bg.addColorStop(0,s.env>.55?"#324d43":"#28464c");bg.addColorStop(.43,"#102630");bg.addColorStop(1,"#050910");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const s=state(i,p),d=depthState(i,p),m=t*1.55,ctxx=s.x,ctxy=s.y;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+ const bg=ctx.createRadialGradient(ctxx,ctxy,35,540,920,1370);bg.addColorStop(0,"rgb("+Math.round(mix(40,50,s.env))+","+Math.round(mix(70,77,s.env))+","+Math.round(mix(76,67,s.env))+")");bg.addColorStop(.43,"#102630");bg.addColorStop(1,"#050910");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  glow(130,ctxy-180,700,"#b27c3629",.55+s.env*.28);glow(890,ctxy+200,710,"#6dbecb24",.85);
  // Ambient depth continues across all beats.
  for(const d of dust){const x=(d.x+m*d.z*12)%W,y=(d.y+Math.sin(m*.25+d.x)*18+H)%H;alpha(d.a*(.7+.3*Math.sin(m*.5+d.y)),()=>circle(x,y,d.r,"#c8d2c4"))}
+ fiberField(t,s,d,false);membraneView(t,s,d);
  // Background waves sweep into view as the surrounding world changes.
  alpha(s.env,()=>{for(let k=0;k<6;k++){const yy=ctxy-350+k*140;ctx.beginPath();ctx.moveTo(-100,yy+70*Math.sin(m*.35+k));ctx.bezierCurveTo(220,yy-210,690,yy+220,1180,yy-70*Math.cos(m*.35+k));ctx.strokeStyle=k%2?"#8bd0cb36":"#e3b66c32";ctx.lineWidth=k%2?3:5;ctx.stroke()}for(let k=0;k<4;k++){const x=((k*345+m*39)%1400)-160;circle(x,ctxy+Math.sin(k+m*.31)*160,146+k*19,null,k%2?"#a9d9d44d":"#ddbb8260",2)}});
- ctx.save();ctx.translate(ctxx,ctxy+Math.sin(m*.38)*11);ctx.scale(s.z,s.z);ctx.rotate(s.a);
+ ctx.save();ctx.globalAlpha*=1-d[3]*.85;const dolly=1+d[1]*.24*ease(.06,.86,p);ctx.translate(ctxx,ctxy+Math.sin(m*.38)*11);ctx.scale(s.z*dolly,s.z*dolly);ctx.rotate(s.a);
  // The same light field first orbits, then becomes a network, then becomes an optical system.
  alpha(s.ring,()=>{for(let k=0;k<5;k++){const rad=215+k*55,rot=m*(.14+k*.018)*(k%2?-1:1)+k*.87;ctx.save();ctx.rotate(rot);orbit(0,0,rad,rad*.81,k*.6,k*.6+TAU*.76,k%2?"#b6dcd44d":"#dcc18a70",k===0?3:1.9);const a=m*.35+k;const x=Math.cos(a)*rad,y=Math.sin(a)*rad*.81;circle(x,y,k===0?6:4,k%2?teal:gold);glow(x,y,31,k%2?"#8ad7dd55":"#eac18a55");ctx.restore()}});
  alpha(s.echo,()=>{for(let k=0;k<3;k++){const x=(k-1)*265,off=(k-1)*35;alpha(.55+.35*(k===1),()=>{circle(x,off,109,null,k===0?"#c8ad7c":teal,2);cluster(x,off,78,m+k*2,.38+k*.22,1,.13);arc(x,off,126,m*.32+k, m*.32+k+TAU*.54,gold,1.5)})}stroke([[-370,200],[370,200]],"#d6c08c88",2);for(let k=0;k<3;k++)circle((k-1)*265,200,5,gold);let v=(m*.22)%1;glow(-360+720*v,200,45,"#e9d19a66");circle(-360+720*v,200,7,ivory)});
@@ -89,18 +200,20 @@ function render(i,p,t,finished=false){
  // The last orbit sends experience back into the field, rather than ending on a static diagram.
  alpha(s.ring*s.open,()=>{orbit(0,0,325,360,m*.25,m*.25+TAU*.86,"#a7d9da75",2.7);for(let k=0;k<6;k++){const a=m*.43+k*TAU/6;const x=Math.cos(a)*325,y=Math.sin(a)*360;diamond(x,y,6,a,gold);glow(x,y,28,"#e5bd7555")}});
  ctx.restore();
+ fiberField(t,s,d,true);materialGrain(d);
+ if(d[3]>.04){glow(540,940,590,"rgba(7,16,24,.93)",d[3]*.88)}
  const vig=ctx.createRadialGradient(540,960,380,540,960,1170);vig.addColorStop(0,"rgba(0,0,0,0)");vig.addColorStop(.65,"rgba(0,0,0,.10)");vig.addColorStop(1,"rgba(0,0,0,.62)");ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
  // The small masthead is kept independent from the moving story and does not compete with the text.
  ctx.textAlign="center";ctx.font="24px system-ui, sans-serif";ctx.fillStyle="#c3bba0";ctx.globalAlpha=.66;ctx.fillText("M I N D   O F   S H A N T A N U",500,155);ctx.globalAlpha=1;
- if(i>0&&p<.045)caption(lines[i-1],i-1,1-ease(0,.045,p),-12*ease(0,.045,p));
- caption(lines[i],i,i===0?1:ease(.025,.105,p),i===0?0:16*(1-ease(.025,.105,p)));
+ const passage=passageFor(i,finished?1:p);
+ caption(finished?passages[i].at(-1).text:passage.text,i,i===0?1:ease(0,.06,p),i===0?0:8*(1-ease(0,.06,p)));
  if(finished){ctx.save();ctx.globalAlpha=.60;ctx.font="24px system-ui";ctx.textAlign="center";ctx.fillStyle=gold;ctx.fillText("V I S U A L   E S S A Y",500,1550);ctx.restore()}
 }
 const synth=window.speechSynthesis,voice=$("voice"),status=$("status"),play=$("play");
 let voices=[],i=0,elapsed=0,ambient=0,playing=false,finished=false,last=0,frame=0,token=0,voiceDone=true,voiceEnd=0,utterance=null,voiceFailed=false;
 function refresh(){if(!synth)return;const selected=voice.value;voices=synth.getVoices().filter(v=>v.localService&&/^en([-_]|$)/i.test(v.lang));voice.replaceChildren();for(const v of voices){const o=document.createElement("option");o.value=v.voiceURI;o.textContent=v.name;voice.append(o)}if(!voices.length){const o=document.createElement("option");o.value="";o.textContent="No local English voice";voice.append(o)}else{const v=voices.find(v=>v.voiceURI===selected)||voices.find(v=>/daniel|george|arthur|oliver|male/i.test(v.name)&&!/female/i.test(v.name))||voices.find(v=>/en[-_]GB/i.test(v.lang))||voices[0];voice.value=v.voiceURI}if(!playing)status.textContent=(isDraft?"Draft loaded locally · ":"Generic demonstration · ")+Math.round(total)+"s minimum"+(voices.length?"":" · device narration unavailable")}
-function stopVoice(){token++;utterance=null;if(synth)synth.cancel()}
-function speakBeat(){stopVoice();voiceDone=true;voiceEnd=elapsed;voiceFailed=false;if(!$("speak").checked)return;const v=voices.find(v=>v.voiceURI===voice.value)||voices[0];if(!synth||!v){status.textContent="No local voice available. Text-only playback.";return}const my=token,u=new SpeechSynthesisUtterance(lines[i]);utterance=u;u.voice=v;u.lang=v.lang;u.rate=Number($("rate").value)||.9;u.pitch=.97;voiceDone=false;u.onend=()=>{if(my!==token)return;voiceDone=true;voiceEnd=elapsed;utterance=null};u.onerror=()=>{if(my!==token)return;voiceDone=true;voiceEnd=elapsed;voiceFailed=true;status.textContent="Voice unavailable for this beat; continuing with text."};try{synth.speak(u)}catch(e){voiceDone=true;voiceFailed=true;voiceEnd=elapsed}}
+function stopVoice(){token++;utterance=null;spokenChar=-1;activeSpeechBeat=-1;if(synth)synth.cancel()}
+function speakBeat(){stopVoice();voiceDone=true;voiceEnd=elapsed;voiceFailed=false;if(!$("speak").checked)return;const v=voices.find(v=>v.voiceURI===voice.value)||voices[0];if(!synth||!v){status.textContent="No local voice available. Text-only playback.";return}const my=token,u=new SpeechSynthesisUtterance(lines[i]);utterance=u;u.voice=v;u.lang=v.lang;u.rate=Number($("rate").value)||.9;u.pitch=.97;voiceDone=false;activeSpeechBeat=i;u.onboundary=e=>{if(my!==token)return;if(Number.isFinite(e.charIndex)&&e.charIndex>=0)spokenChar=e.charIndex};u.onend=()=>{if(my!==token)return;voiceDone=true;voiceEnd=elapsed;spokenChar=lines[i].length-1;utterance=null};u.onerror=()=>{if(my!==token)return;voiceDone=true;voiceEnd=elapsed;voiceFailed=true;status.textContent="Voice unavailable for this beat; continuing with text."};try{synth.speak(u)}catch(e){voiceDone=true;voiceFailed=true;voiceEnd=elapsed}}
 function draw(){render(i,finished?1:clamp(elapsed/minDur[i]),ambient,finished);$("seek").value=i;$("counter").textContent=(i+1)+" / "+lines.length}
 function next(){stopVoice();if(i===lines.length-1){playing=false;finished=true;elapsed=minDur[i];play.textContent="Replay";draw();return}i++;elapsed=0;speakBeat()}
 function tick(now){if(!playing)return;const dt=Math.min(.16,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;ambient+=dt;if(!voiceDone&&elapsed>Math.max(22,minDur[i]*3)){stopVoice();voiceDone=true;voiceEnd=elapsed;status.textContent="Speech timed out; continuing with text."}draw();if(elapsed>=minDur[i]&&voiceDone&&elapsed>=voiceEnd+.52)next();if(playing)frame=requestAnimationFrame(tick)}
