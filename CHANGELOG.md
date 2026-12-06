@@ -51,3 +51,8 @@ Founder requested more dynamic composition, a moderately faster and more fluid v
 ## 2026-12-06 · Visual Essay third cut: through the lens
 
 Inspired by the founder's supplied reference: travel between scales, an organic environment, sparse text-led moments, expressive serif typography. Added depth-projected strands, moving membrane contours, foreground parallax, material grain, beat-specific dolly movement, and subdued opening/closing visuals. Gold italic emphasis and short, exact-copy phrases use device speech boundary events where available, with estimated timing otherwise. Retained the existing full narration, text toggle, voice selection, 9:16 format, optical palette and local-only draft fragment. Generic public copy only. Syntax and mocked rendering passed for 72 frames; complete draft text and passage concatenation checked. Device playback, caption timing, actual frame rate and MP4 export still need verification. HITL and Optical Study unchanged.
+
+
+## 2026-12-06 · Visual Essay fourth cut: minimalist animated artwork
+
+Separate `visual-essays/identity-film-v4.html` renderer with 10 story beats, stronger ivory/gold type, contrasting teal/coral/amber fields, animated abstract shapes, an embedded WebP crop of the generated minimal orb illustration, and moving light overlays. Local-only draft via URL fragment; generic demo on public page. Preserves cut 3 and HITL. Syntax and mock render checks (60 frames) and exact-copy segment verification passed. Device narration, live appearance and MP4 export remain unverified.
