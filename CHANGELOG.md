@@ -41,3 +41,8 @@ Added a standalone 15-second, silent 9:16 Canvas cinematic visual-essay proof of
 ## 2026-12-06 · Visual Essay Studio first cut
 
 New standalone `visual-essays/identity-film.html` renderer, with twelve continuous visual beats, optical glass/particles, original geometric pictograms, evolving compositions, local English speech synthesis, exact text overlay, cinema view and beat preview. Generic demonstration copy is stored in the public renderer; custom draft text is supplied through the local URL fragment and never fetched by the renderer. HITL and Optical Study 01 remain unchanged. Syntax and mocked render checks passed at all beat boundaries; real mobile playback, speech quality and video export remain unverified.
+
+
+## 2026-12-06 · Visual Essay second cut: continuous abstract choreography
+
+Founder requested more dynamic composition, a moderately faster and more fluid visual rhythm, and abstract rather than human imagery. Replaced fixed top-art/bottom-text layout with beat-specific caption anchors, shared morphing optical geometry, shifting camera scale/position/axis, rotating constellations, converging trajectories, evolving layered membranes, refraction, background waves, and a closing feedback orbit. Removed human silhouettes and pictograms. Ambient motion runs at 1.55× the former time scale, independent of narration; caption holds, exact local draft text, voice engine, text toggle and 9:16 canvas are unchanged. Script and mocked render checks passed across 72 sampled frames. Browser/device appearance and actual frame rate remain unverified; no MP4 export or publication. HITL and Optical Study remain untouched.
