@@ -8,7 +8,7 @@
     "Each of these questions could have a remarkably different answer. And yet, all of them would be about you.",
     "The ancient Greeks explored a similar dilemma through the Ship of Theseus.",
     "As its wooden planks decayed, they were replaced one by one, until none of the original planks remained.",
-    "Was it still the same ship?",
+    "So, was it still the same ship?",
     "Perhaps identity is not a constant, but a function of time.",
     "And perhaps the question \"Who am I?\" is incomplete without asking when.",
     "But then, Shantanu, what is it that makes all these different versions of you, you?"
@@ -24,7 +24,8 @@
       "title": "When?",
       "narration": "When?",
       "seconds": 1.2,
-      "postHold": 2.2
+      "postHold": 2.2,
+      "rateMultiplier": 0.72
     },
     {
       "type": "answer",
@@ -68,9 +69,9 @@
     },
     {
       "type": "answer",
-      "title": "Was it still the same ship?",
-      "narration": "Was it still the same ship?",
-      "seconds": 2.7,
+      "title": "So, was it still the same ship?",
+      "narration": "So, was it still the same ship?",
+      "seconds": 3.1,
       "illustration": "theseus",
       "source": "Plutarch · Life of Theseus, 23",
       "url": "https://lexundria.com/plut_thes/23/prr",

@@ -14,7 +14,7 @@ Each of these questions could have a remarkably different answer. And yet, all o
 
 The ancient Greeks explored a similar dilemma through the Ship of Theseus. As its wooden planks decayed, they were replaced one by one, until none of the original planks remained.
 
-Was it still the same ship?
+So, was it still the same ship?
 
 Perhaps identity is not a constant, but a function of time.
 
@@ -24,6 +24,9 @@ But then, Shantanu, what is it that makes all these different versions of you, y
 
 ## Pacing update (6 December 2026)
 Founder-approved direct-question grammar correction. Half-second vocal gaps after questions within a scene; retain existing reflective holds between scenes. Narration otherwise unchanged.
+
+## Vocal delivery update (6 December 2026)
+Founder-approved transition: “So, was it still the same ship?” Opening “When?” uses a speech-rate multiplier of 0.72 with the existing narrator, pitch and 2.2-second post-scene hold. Other narration rates remain unchanged.
 
 ## Visual direction
 

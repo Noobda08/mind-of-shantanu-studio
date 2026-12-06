@@ -27,3 +27,7 @@ Added episode 004 with the locked solo narration and one constellation ship illu
 ## 2026-12-06 · Direct-question grammar and vocal gaps
 
 Corrected the three time-related questions in Who Am I? as approved by the founder. Added opt-in narration parts with a 0.5-second gap for local speech synthesis. The screen remains unchanged during the gaps; existing post-scene holds and other episodes are untouched. Imported audio clips retain their own timing.
+
+## 2026-12-06 · Scene-level narrator speed
+
+Added an optional `rateMultiplier` to local speech synthesis. Who Am I? uses 0.72 on “When?” only; the selected narrator and pitch are preserved. Corrected the ship question transition as approved. Imported audio clips retain their own timing. Device playback remains to be checked.
