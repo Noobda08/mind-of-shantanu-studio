@@ -23,19 +23,22 @@
       "type": "answer",
       "title": "When?",
       "narration": "When?",
-      "seconds": 1.2
+      "seconds": 1.2,
+      "postHold": 2.2
     },
     {
       "type": "answer",
       "title": "Who you were ten years ago? Who you are today? Or who you might become ten years from now?",
       "narration": "Who you were ten years ago? Who you are today? Or who you might become ten years from now?",
-      "seconds": 7.5
+      "seconds": 7.5,
+      "postHold": 0.7
     },
     {
       "type": "answer",
       "title": "Each of these questions could have a remarkably different answer. And yet, all of them would be about you.",
       "narration": "Each of these questions could have a remarkably different answer. And yet, all of them would be about you.",
-      "seconds": 7.5
+      "seconds": 7.5,
+      "postHold": 0.9
     },
     {
       "type": "answer",
@@ -44,7 +47,8 @@
       "seconds": 5,
       "illustration": "theseus",
       "source": "Plutarch · Life of Theseus, 23",
-      "url": "https://lexundria.com/plut_thes/23/prr"
+      "url": "https://lexundria.com/plut_thes/23/prr",
+      "postHold": 0.4
     },
     {
       "type": "answer",
@@ -53,7 +57,8 @@
       "seconds": 7.8,
       "illustration": "theseus",
       "source": "Plutarch · Life of Theseus, 23",
-      "url": "https://lexundria.com/plut_thes/23/prr"
+      "url": "https://lexundria.com/plut_thes/23/prr",
+      "postHold": 0.7
     },
     {
       "type": "answer",
@@ -62,19 +67,22 @@
       "seconds": 2.7,
       "illustration": "theseus",
       "source": "Plutarch · Life of Theseus, 23",
-      "url": "https://lexundria.com/plut_thes/23/prr"
+      "url": "https://lexundria.com/plut_thes/23/prr",
+      "postHold": 1.7
     },
     {
       "type": "answer",
       "title": "Perhaps identity is not a constant, but a function of time.",
       "narration": "Perhaps identity is not a constant, but a function of time.",
-      "seconds": 4.7
+      "seconds": 4.7,
+      "postHold": 1.5
     },
     {
       "type": "answer",
       "title": "And perhaps the question \"Who am I?\" is incomplete without asking when.",
       "narration": "And perhaps the question \"Who am I?\" is incomplete without asking when.",
-      "seconds": 5.4
+      "seconds": 5.4,
+      "postHold": 0.9
     },
     {
       "type": "followup",
@@ -82,7 +90,7 @@
       "narration": "But then, Shantanu, what is it that makes all these different versions of you, you?",
       "seconds": 6.6,
       "variant": "punch",
-      "postHold": 0.8
+      "postHold": 2
     },
     {
       "type": "blackout",
