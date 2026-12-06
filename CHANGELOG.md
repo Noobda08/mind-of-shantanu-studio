@@ -19,3 +19,7 @@ Added optional `emphasis` for a literal word in follow-up scene titles, rendered
 ## 2026-12-01 · Gradual ending
 
 Optional `fade: true` on blackout scenes enables an 800 ms black overlay fade while preserving the preceding scene beneath it. Episode 02 uses a 1.8-second blackout scene (0.8-second fade and 1-second fully black hold); its preceding 0.8-second post-narration hold is unchanged. Existing episodes without this flag retain their original transitions.
+
+## 2026-12-06 · Who Am I? and optional answer illustration
+
+Added episode 004 with the locked solo narration and one constellation ship illustration reused across the three paradox beats. An optional `illustrations` map and answer-scene `illustration` reference replace the orb with an embedded image in its existing vertical slot; existing episodes retain their original markup and timing. The new episode uses a one-second thinking scene, balanced presentation and gradual ending. Murphy's Law remains unchanged. Device playback and Pages deployment require verification.

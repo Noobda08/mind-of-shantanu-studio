@@ -14,6 +14,11 @@
       "id": "003-murphys-law",
       "title": "Murphy's Law",
       "file": "003-murphys-law.json"
+    },
+    {
+      "id": "004-who-am-i",
+      "title": "Who Am I?",
+      "file": "004-who-am-i.json"
     }
   ]
 }
