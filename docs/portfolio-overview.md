@@ -28,3 +28,25 @@ A reusable approach to visual storytelling, iterative interaction design, struct
 ## Evidence and limits
 
 This is an experimental creative production tool. The documented syntax and mocked rendering checks are not equivalent to verified playback on all devices or reliable video export. No audience or commercial outcomes are claimed. Personal drafts and private research should be reviewed separately before publication.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  MAN["Episode manifest"] --> JSON["JSON scene definitions"]
+  JSON --> UI["Browser scene renderer"]
+  UI --> AUDIO["Speech synthesis or imported audio"]
+  UI --> FRAME["Canvas and typography"]
+```
+
+Local imports provide a separate route for testing material without committing it. A local import does not establish publication rights for that material.
+
+## Contribution and AI assistance
+
+Shantanu Srivastava's independent creative technology experiment, developed using AI-assisted tools. The case study focuses on translating an idea into a reusable production workflow and iterating on pacing, composition and narration.
+
+## Demonstration protocol
+
+Serve the root over HTTP, open the renderer, select a bundled episode and test play, pause and replay. Separately test one visual essay and imported synthetic narration. Request microphone access only when needed and never record another person without consent.
+
+Capture screenshots and a short recording only after browser playback is checked. Real-device playback, caption synchronisation, accessibility, performance and video export remain verification priorities. No new browser tests were possible in this review.

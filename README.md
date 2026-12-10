@@ -34,3 +34,19 @@ To explore locally, serve the repository root with a static HTTP server and open
 ## Project status
 
 An evolving independent creative technology experiment. The changelog documents the tested behavior and remaining limitations; real-device playback and video export have not been fully verified. Private research, unpublished personal material and credentials are not intended for public distribution.
+
+## Local preview
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+From the repository root, open http://127.0.0.1:8000/. Serving over HTTP allows the renderer to load its episode JSON. The visual essays have their own paths under /visual-essays/. Stop the server after use.
+
+GitHub Pages is configured for this repository and a successful deployment is recorded. Browser playback, microphone permissions, imported narration, export and mobile behaviour still require direct testing; a successful deployment is not an end-to-end demonstration result.
+
+## Development and rights
+
+An independent creative product experiment by Shantanu Srivastava, developed with AI assistance. The project documents narrative structure, interaction decisions, visual iteration and reusable rendering concepts.
+
+No project software licence has been selected. Review narration, quotations, illustrations, fonts and other third-party assets separately before redistribution. Only approved public content belongs here; keep personal working notes in the private archive.
