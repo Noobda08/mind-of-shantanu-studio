@@ -19,4 +19,6 @@ jobs:
           npm install --prefix /tmp/portfolio-browser --ignore-scripts --no-audit --no-fund playwright@1.65.2
           /tmp/portfolio-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Test synthetic local journeys and capture screenshots
+        env:
+          PORTFOLIO_STUDIO_URL: https://noobda08.github.io/mind-of-shantanu-studio/
         run: node tests/demo-browser.cjs

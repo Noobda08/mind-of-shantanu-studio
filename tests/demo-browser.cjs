@@ -4,6 +4,7 @@ const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require('/tmp/portfolio-browser/node_modules/playwright');
 const root = process.cwd();
+const baseURL=process.env.PORTFOLIO_STUDIO_URL || 'http://127.0.0.1:8765/';
 const server = http.createServer((req,res) => {
   let p = path.resolve(root, '.' + decodeURIComponent(new URL(req.url,'http://localhost').pathname));
   if (!p.startsWith(root + path.sep) && p !== root) {res.writeHead(403).end();return;}
@@ -18,10 +19,10 @@ const server = http.createServer((req,res) => {
  const browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1280,height:720}});
  const errors=[];
- await context.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')||route.request().url().startsWith('data:')?route.continue():route.abort());
+ await context.route('**/*',route=>route.request().url().startsWith(baseURL)||route.request().url().startsWith('data:')?route.continue():route.abort());
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  const checks=[];
- await page.goto('http://127.0.0.1:8765/');
+ await page.goto(baseURL);
  await page.locator('#stage').waitFor({state:'visible'});
  await page.locator('#library').click();
  await page.locator('#episodeList button').first().waitFor();
@@ -46,9 +47,9 @@ const server = http.createServer((req,res) => {
  await page.waitForFunction(()=>!document.querySelector('#stage').classList.contains('playing'));checks.push('reset');
  await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"title":"invalid"}')});
  await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('Invalid'));checks.push('invalid import rejected');
- await page.goto('http://127.0.0.1:8765/visual-essays/optical-study-01.html');
+ await page.goto(baseURL+'visual-essays/optical-study-01.html');
  await page.locator('canvas').waitFor({state:'visible'});checks.push('visual essay opens');
  assert.deepEqual(errors,[]);
- console.log('PORTFOLIO_RESULT_JSON='+JSON.stringify({project:'studio',checks,browser:browser.version(),pageErrors:errors,limits:['No microphone hardware or real voice tested','No MP4 export tested','No mobile-device test','Local isolated browser only; public hosted URL not tested']}));
+ console.log('PORTFOLIO_RESULT_JSON='+JSON.stringify({project:'studio',testedURL:baseURL,checks,browser:browser.version(),pageErrors:errors,limits:['No microphone hardware or real voice tested','No MP4 export tested','No mobile-device test','Only the recorded URL and selected journeys were tested']}));
  await browser.close();await new Promise(resolve=>server.close(resolve));
 })().catch(e=>{console.error(e);server.close();process.exit(1)});
