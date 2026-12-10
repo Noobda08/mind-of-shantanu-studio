@@ -1,0 +1,22 @@
+name: Recruiter demo verification
+on:
+  push:
+    branches: [portfolio/demo-verification]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /tmp/portfolio-chromium
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install isolated browser tools
+        run: |
+          npm install --prefix /tmp/portfolio-browser --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          /tmp/portfolio-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test synthetic local journeys and capture screenshots
+        run: node tests/demo-browser.cjs

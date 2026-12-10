@@ -1,0 +1,54 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { chromium } = require('/tmp/portfolio-browser/node_modules/playwright');
+const root = process.cwd();
+const server = http.createServer((req,res) => {
+  let p = path.resolve(root, '.' + decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if (!p.startsWith(root + path.sep) && p !== root) {res.writeHead(403).end();return;}
+  if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');
+  if(!fs.existsSync(p)){res.writeHead(404).end();return;}
+  const types={'.html':'text/html','.json':'application/json','.js':'text/javascript','.css':'text/css','.png':'image/png'};
+  res.setHeader('Content-Type', types[path.extname(p)]||'application/octet-stream');
+  fs.createReadStream(p).pipe(res);
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(8765,'127.0.0.1',resolve));
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1280,height:720}});
+ const errors=[];
+ await context.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')||route.request().url().startsWith('data:')?route.continue():route.abort());
+ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+ const checks=[];
+ await page.goto('http://127.0.0.1:8765/');
+ await page.locator('#stage').waitFor({state:'visible'});
+ await page.locator('#library').click();
+ await page.locator('#episodeList button').first().waitFor();
+ assert.equal(await page.locator('#episodeList button').count(),4);checks.push('episode manifest loads');
+ await page.locator('#episodeList button').first().click();
+ await page.waitForFunction(()=>!document.querySelector('#episodepanel').open);checks.push('bundled episode loads');
+ const synthetic={title:'Product workflow study',question:'How does a reusable scene work?',questionSeconds:0,scenes:[{type:'answer',title:'From idea to reusable scenes',narration:'',seconds:12},{type:'reveal',title:'Structure makes iteration easier',narration:'',seconds:3}]};
+ await page.locator('#file').setInputFiles({name:'synthetic-episode.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(synthetic))});
+ await page.waitForFunction(()=>document.querySelector('#scenes').textContent.includes('From idea to reusable scenes'));checks.push('local synthetic episode import');
+ await page.locator('#voice').click();
+ await page.locator('#micStart').click();
+ await page.locator('#micStart').click();
+ await page.waitForFunction(()=>document.querySelector('#stage').classList.contains('playing'));checks.push('manual playback without microphone');
+ await page.mouse.click(10,10);await page.keyboard.press('Space');
+ await page.waitForFunction(()=>document.querySelector('#stage').classList.contains('paused'));checks.push('pause');
+ await page.keyboard.press('Space');
+ await page.waitForFunction(()=>!document.querySelector('#stage').classList.contains('paused'));checks.push('resume');
+ await page.waitForTimeout(900);
+ const shot=await page.screenshot({type:'jpeg',quality:76});
+ console.log('PORTFOLIO_IMAGE_STUDIO='+shot.toString('base64'));
+ await page.keyboard.press('r');
+ await page.waitForFunction(()=>!document.querySelector('#stage').classList.contains('playing'));checks.push('reset');
+ await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"title":"invalid"}')});
+ await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('Invalid'));checks.push('invalid import rejected');
+ await page.goto('http://127.0.0.1:8765/visual-essays/optical-study-01.html');
+ await page.locator('canvas').waitFor({state:'visible'});checks.push('visual essay opens');
+ assert.deepEqual(errors,[]);
+ console.log('PORTFOLIO_RESULT_JSON='+JSON.stringify({project:'studio',checks,browser:browser.version(),pageErrors:errors,limits:['No microphone hardware or real voice tested','No MP4 export tested','No mobile-device test','Local isolated browser only; public hosted URL not tested']}));
+ await browser.close();await new Promise(resolve=>server.close(resolve));
+})().catch(e=>{console.error(e);server.close();process.exit(1)});
