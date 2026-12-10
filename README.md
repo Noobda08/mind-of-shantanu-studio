@@ -43,7 +43,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 From the repository root, open http://127.0.0.1:8000/. Serving over HTTP allows the renderer to load its episode JSON. The visual essays have their own paths under /visual-essays/. Stop the server after use.
 
-GitHub Pages is configured for this repository and a successful deployment is recorded. Browser playback, microphone permissions, imported narration, export and mobile behaviour still require direct testing; a successful deployment is not an end-to-end demonstration result.
+[Open the live Studio](https://noobda08.github.io/mind-of-shantanu-studio/).
+
+Selected journeys on the public Pages site passed in Chromium: episode-library loading, bundled and local synthetic episode loading, manual playback, pause/resume, reset, invalid-import rejection and opening Optical Study 01. See [verification evidence and limitations](docs/demo-verification.md). Microphone hardware, real speech, narration-file playback, MP4 export and mobile-device behaviour remain unverified.
+
+![Genuine Studio screenshot with synthetic episode content](docs/screenshots/studio-synthetic-playback.jpg)
 
 ## Development and rights
 
