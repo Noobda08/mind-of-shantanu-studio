@@ -1,5 +1,7 @@
 # Mind of Shantanu Studio
 
+[Project walkthrough and portfolio overview](docs/portfolio-overview.md)
+
 **A browser-based creative production lab for philosophical visual essays and narrated short-form storytelling.**
 
 ## The idea
