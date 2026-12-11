@@ -2,8 +2,9 @@
 
 Verified on 11 December 2026 (Asia/Calcutta) using an isolated Chromium runner.
 
-- Public destination: https://noobda08.github.io/mind-of-shantanu-studio/
-- [Hosted-browser verification run](https://github.com/Noobda08/mind-of-shantanu-studio/actions/runs/48617893165)
+- Historical destination tested before the account rename: https://noobda08.github.io/mind-of-shantanu-studio/
+- Expected new Pages address: https://sriraj8.github.io/mind-of-shantanu-studio/ (not yet reverified)
+- [Hosted-browser verification run](https://github.com/sriraj8/mind-of-shantanu-studio/actions/runs/48617893165)
 - Test harness commit: 4fee2f343f09eedbc0cc6b0c93e2a5b059589e1e
 - Chromium: 159.0.8154.6
 
